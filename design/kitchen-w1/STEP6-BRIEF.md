@@ -2,11 +2,11 @@
 
 What has to exist in Figma when step 6 is done. Ari draws it (by hand or with a Figma agent); Claude checks the export afterwards. Paste the "Prompt" section into a Figma agent as it is, or use it as a checklist.
 
-Look references: `design/kitchen-w1/refs/day-rainbows-1.webp`, `day-rainbows-2.webp`, `golden-rainbows.webp` (and the `no-rainbows` pictures for the same scene without them). Claude's mocks were not close enough and are dropped.
+Look references: `design/kitchen-w1/refs/day-rainbows-1.webp`, `day-rainbows-2.webp`, `golden-rainbows.webp` (and the `no-rainbows` pictures for the same scene without them). The full-size JPGs are also in the Figma file, on the page `step 6 refs` (`155:2`, images locked, added 2026-12-05), so a Figma agent can see them. Claude's mocks were not close enough and are dropped.
 
 ## Prompt
 
-> You're working in the Figma file "kitchen": https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen. Add rainbow light to the kitchen wall, one set for each time of day. Match the look of the three reference pictures I'm attaching (day-rainbows-1, day-rainbows-2, golden-rainbows).
+> You're working in the Figma file "kitchen": https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen. Add rainbow light to the kitchen wall, one set for each time of day. Match the look of the reference pictures on the page `step 6 refs` in this file: `day-rainbows-1`, `day-rainbows-2` and `golden-rainbows`, each next to the same scene without rainbows. They are 868 × 484, the same size as the drawing, so positions carry over 1:1. Copy their look, not every placement: `golden-rainbows` has a rainbow on the whiteboard, and here rainbows go on the wall only (rule 4). Don't change that page.
 >
 > **Where things are**
 > - The drawing is the group `1:2` (868 × 484.5 at x 0, y 0). Inside it, the scene is `1:5`. Its children are object layers, back to front: `wall` (`1:6`), `counter`, `cabinets`, `cupboard`, `library`, `clipboard`, `ideas`, `whiteboard`, `rack`, `notebook`, `journals`, `box`, `mixer`, `eclair 1`–`3`, `eclair 3 bite 1`, `eclair 3 bite 2`, `window`, `crystal`, `evening light`.
