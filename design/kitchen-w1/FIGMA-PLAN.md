@@ -246,6 +246,7 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
 - Nothing on objects, so the whole set can swing with the mobile (Ari confirmed again 2026-12-04).
 - **Look: Ari's pictures** in `design/kitchen-w1/refs/` (`day-rainbows-1`, `day-rainbows-2`, `golden-rainbows`; the `no-rainbows` ones show the same scene without): many small, thin slivers near the window, fanning out from it. Not v17's arcs and beams (a 2026-12-03 mock built from v17's code was the wrong source and is dropped).
 - Checkpoint: each rainbow set alone, and rainbows off.
+- **Who (2026-12-04):** Ari draws step 6 in Figma (Claude's mocks weren't close enough), from `STEP6-BRIEF.md`; Claude checks the export.
 
 **7. Golden hour, from 4 pm local time** (Ari 2026-11-22)
 - `golden hour`: one separate, see-through warm overlay that can be switched on and off, no filters; outlines and rainbows stay readable.
@@ -255,6 +256,8 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
 **8. Final checks and export**: as in the Figma agent's plan (sizes, independent toggles, empty rack, one `glass`, crystal sublayers, labels outlined, exact names, no leftovers), exported with ids on. Claude lists the real exported ids. Then `source.svg` / `source.png` are replaced and #182 (prep script) picks up from there.
 
 ## Log
+
+- 2026-12-04: Ari didn't like the sliver mock (not close enough to her pictures); she'll draw the rainbows in Figma. `STEP6-BRIEF.md` lists what to make, with a prompt for a Figma agent and one open choice (blur or not).
 
 - 2026-12-04: step 6 started. Review found Ari's six kitchen pictures (2026-11-21) only in Downloads; now saved in `refs/` and named in REFERENCE.md and step 6. Rainbows stay wall only (Ari). A first mock built from v17's rainbow code was the wrong source and is dropped.
 
