@@ -243,7 +243,8 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
 
 **6. Rainbows: wall only** (Ari 2026-11-22)
 - `rainbows-am`, `rainbows-noon`, `rainbows-pm` inside `wall`, above the wall fill, behind every object; placed differently for each time of day (no sunbeam, 2026-11-24). Flat see-through colour bands and a few flecks, no blur.
-- Nothing on objects, so the whole set can swing with the mobile.
+- Nothing on objects, so the whole set can swing with the mobile (Ari confirmed again 2026-12-04).
+- **Look: Ari's pictures** in `design/kitchen-w1/refs/` (`day-rainbows-1`, `day-rainbows-2`, `golden-rainbows`; the `no-rainbows` ones show the same scene without): many small, thin slivers near the window, fanning out from it. Not v17's arcs and beams (a 2026-12-03 mock built from v17's code was the wrong source and is dropped).
 - Checkpoint: each rainbow set alone, and rainbows off.
 
 **7. Golden hour, from 4 pm local time** (Ari 2026-11-22)
@@ -254,6 +255,8 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
 **8. Final checks and export**: as in the Figma agent's plan (sizes, independent toggles, empty rack, one `glass`, crystal sublayers, labels outlined, exact names, no leftovers), exported with ids on. Claude lists the real exported ids. Then `source.svg` / `source.png` are replaced and #182 (prep script) picks up from there.
 
 ## Log
+
+- 2026-12-04: step 6 started. Review found Ari's six kitchen pictures (2026-11-21) only in Downloads; now saved in `refs/` and named in REFERENCE.md and step 6. Rainbows stay wall only (Ari). A first mock built from v17's rainbow code was the wrong source and is dropped.
 
 - 2026-11-24: step 5 approved (Ari). Step 6 (rainbows, wall only) next, in a new session.
 

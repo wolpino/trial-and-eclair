@@ -16,12 +16,12 @@ Read, in this order: **`docs/design/REFERENCE.md`** (what everything looks like 
 >
 > **Check by picture:** render `kitchen.svg` and diff it against `source.png`. Show Ari the shots before calling it done.
 >
-> **Ari is doing one more Figma pass.** Use the newest `source.svg`; skip any prep step its layers already handle. Sunbeam: three drawn layers cross-faded by code, never bent or moved (REFERENCE.md "Answered 2026-11-21").
+> **Ari is doing one more Figma pass.** Use the newest `source.svg`; skip any prep step its layers already handle. No sunbeam (Ari 2026-11-24). Rainbows are drawn wall layers `rainbows-am/noon/pm`, cross-faded by code (REFERENCE.md).
 
 ## Step 2 — test piece, issue #180 (after #182 is merged)
 
 > Build on `design/kitchen-w1/kitchen.svg`. Find objects by `data-obj` and take hit areas from each group's bounding box. Behaviour is REFERENCE.md's object table, nothing more: the v17 page script `design/plate-xii/sections/005-traced.html` is the working example of glow, eclair states, crystal turn and evening, but its coordinates are v17's and don't apply. No `press` class, no movement on point. Don't copy from the local branch `archive/issue-180-v10-attempt`.
 >
-> Ask Ari REFERENCE.md open questions 1–2 first.
+> REFERENCE.md "Answered 2026-12-04": the TRIALS journal opens the notebook too; trim the whiteboard's hit area under the mixer.
 
 **Rules:** questions first in chat, no subagents, confirm before a bigger run. **Push the branch before the session ends**, then add a session log entry.

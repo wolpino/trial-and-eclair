@@ -16,7 +16,7 @@ History (every version, every option Ari turned down) is in the archives listed 
 | **Mark** | Eclair G | Mark Plate: https://claude.ai/artifact/5baLfL52D5X1pNYCdNgS6F | `design/brand/base/mark.js` |
 | **Colours, fonts** | Brand Sheet v4 | https://claude.ai/artifact/L3p52UdPaAsUBAa77J3gmi | `design/brand/` |
 
-Where Plate XI or the phone plate shows the **kitchen itself**, the Wave 1 drawing replaces it. The phone plate is the guide for **layout** on a phone; for how any shared object **looks** (crystal, bottles, journals, eclairs), the Wave 1 drawing wins, and v17 wins for rainbows and evening until Wave 1 has its own. Plate XI's fridge, "Recently" list, floor and drawer-stack recipe log are gone.
+Where Plate XI or the phone plate shows the **kitchen itself**, the Wave 1 drawing replaces it. The phone plate is the guide for **layout** on a phone; for how any shared object **looks** (crystal, bottles, journals, eclairs), the Wave 1 drawing wins. Evening is Wave 1's own (`evening light`, FIGMA-PLAN step 5). Rainbows follow Ari's own pictures in `design/kitchen-w1/refs/` (below), not v17's. Plate XI's fridge, "Recently" list, floor and drawer-stack recipe log are gone.
 
 ## The kitchen drawing (Wave 1 trace)
 
@@ -24,7 +24,7 @@ Where Plate XI or the phone plate shows the **kitchen itself**, the Wave 1 drawi
 
 Same room, objects and places as v17, redrawn by Ari in one style. `source.svg` is 868 × 485, about 500 KB, 1,284 paths, with no filters, images or transforms. Each object is a named layer: `box`, `notebook`, `journals` (with `Trial`), `ideas` (with `Ideas`), `whiteboard` (with `Next up`), `library` (with `THE LIBRARY`), `clipboard` (with `Kitchen log`), `cupboard`, `jar labels`, `RECIPES`, `mixer`, `crystal`, `rack`, `window`, `cabinets`, `counter`, `wall`. Eclair pieces are named `eclair 1`, `eclair 2` and `eclair 3`.
 
-Changes from v17's look: one "Trial" composition book (not a "Trials" stack), no sunbeam (removed 2026-11-24, see below), a hanging crystal mobile (kept, Ari 2026-11-21), no rainbows drawn (code adds them).
+Changes from v17's look: one "Trial" composition book (not a "Trials" stack), no sunbeam (removed 2026-11-24, see below), a hanging crystal mobile (kept, Ari 2026-11-21), rainbows drawn as wall layers (FIGMA-PLAN step 6).
 
 **Ari is doing one more Figma pass (2026-11-21).** When the new export arrives, replace `source.svg` and `source.png`. Any prep step below that the export already handles drops out of `prep.cjs`.
 
@@ -97,13 +97,14 @@ These are still inside `traced/add.cjs` and `kitchen.svg` but never shown. They 
 - One-value switches `sill-3` and `tidy-1`; the page's `press` class has no style at all.
 - `add.cjs` still defines the losing bottles (`BOTTLES`) and crystals (`CRYSTALS`, kept for the Later list).
 
-### Open questions for Ari
-1. Should the "Trials" journals open the notebook too? (Today only the open notebook does.)
-2. The whiteboard's hit area overlaps the mixer's head a little, so pointing at the mixer head lights the whiteboard. Fine, or trim it? (With Wave 1 hit areas taken from shapes, the mixer can sit on top and win.)
+### Answered 2026-12-04
+- **The TRIALS journal opens the notebook too** (Ari: yes), like the open notebook.
+- **Trim the whiteboard's hit area** so it doesn't reach over the mixer's head (Ari: yes). With hit areas taken from shapes, the mixer sits on top and wins.
+- **Ari's kitchen pictures are the look references** (drawn 2026-11-21, saved 2026-12-04 in `design/kitchen-w1/refs/`): `day-no-rainbows`, `day-rainbows-1`, `day-rainbows-2`, `golden-no-rainbows`, `golden-rainbows`, `evening`. Rainbows: many small, thin slivers scattered near the window and fanning out from it, not v17's arcs and beams; the golden one adds one big arc. Wave 1 keeps them **on the wall only** (Ari confirmed again 2026-12-04), so slivers the pictures put on objects are left out.
 ### Answered 2026-11-21
 - **Crystal mobile: keep it.** The Wave 1 mobile replaces v17's single crystal; the rainbows still come from it.
 - **Clicking the mobile (2026-11-22): the whole mobile sways as one piece.** One button covers the whole mobile ("Turn the crystal mobile"). The `crystal` layer swings a little from its hook and settles within about 3 s. Each crystal (its own sublayer) does v17's spin, slightly out of step with the others, so it reads as a mobile, not a pendulum. Keep the swing small so it isn't busy. With reduced motion, the crystals spin and nothing swings.
-- **Rainbows (2026-11-22): drawn by Ari as layers, one set per time of day**: `rainbows-am`, `rainbows-noon`, `rainbows-pm`, placed differently for each time of day. They are flat, see-through colour bands and a few flecks, with no blur, **on the wall only** (Ari confirmed 2026-11-22: nothing on objects), behind the objects. Code cross-fades them, hides them in the evening, and swings the whole set when the mobile turns. Until they're drawn, v17's code rainbows are the fallback.
+- **Rainbows (2026-11-22): drawn by Ari as layers, one set per time of day**: `rainbows-am`, `rainbows-noon`, `rainbows-pm`, placed differently for each time of day. They are flat, see-through colour bands and a few flecks, with no blur, **on the wall only** (Ari confirmed 2026-11-22: nothing on objects), behind the objects. Code cross-fades them, hides them in the evening, and swings the whole set when the mobile turns. Their look comes from Ari's pictures in `design/kitchen-w1/refs/` (see Answered 2026-12-04); v17's code rainbows are retired.
 - **Sunbeam: none (Ari, 2026-11-24).** Three time-of-day beams were mocked up, but so little wall shows between the objects that they barely differed, and a beam would really move much more through the day. The beam that was baked into the wall art is removed, and there are no `sunbeam-*` layers. The rainbows carry the time of day; they come from the sun on the crystal, so they don't need a beam beside them (v17 had none). This replaces the 2026-11-22 answer (one beam per time of day).
 - **Rough labels (jars, "Trial"): Ari redraws them in Figma.**
 - **Labels, 2026-11-22: all of them get clean lettering** in v17's italic style: the six jars (Flour, Sugar, Cocoa; Oats, Pecans, Salt), "Trial", "Kitchen log", "Ideas", "Next up", "RECIPES", "THE LIBRARY".
