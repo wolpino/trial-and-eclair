@@ -11,7 +11,7 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 3 | Finish the underlying artwork | ✅ export checked 2026-11-23 (`Clip path group.svg`); Ari approved |
 | 4 | Separate controllable artwork (eclairs, bites, glass, crystals) | ✅ export checked 2026-11-24 (`Clip path group(3).svg`); Ari approved |
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
-| 6 | Rainbows (wall only) | ⏳ |
+| 6 | Rainbows (wall, whiteboard, mixer bowl; golden set also idea board and bookshelf) | ⏳ |
 | 7 | Golden hour overlay | ⏳ |
 | 8 | Final checks and SVG export | ⏳ |
 
@@ -179,7 +179,7 @@ Whole-scene pixel diff against the backup copy: changes only in the door and cli
 - `eclair 1`, `eclair 2`, `eclair 3`, each with its own shadow. Clicks take eclair 1, then eclair 2, then bite eclair 3 twice, then it's gone (REFERENCE.md).
 - `eclair 3 bite 1`, `eclair 3 bite 2`: same spot, bigger bites, each with its shadow, hidden by default; only one eclair 3 state shows at a time.
 - Gather the 4 window glass pieces into one `glass` layer, ready for one-colour recolouring (dusk blue). Include the glass-coloured rectangles in `window patch behind bottles and mobile`.
-- `crystal` sublayers: done in step 3 (`hook and threads`, `crystal 1`–`crystal 4`). The whole mobile sways; each crystal spins.
+- `crystal` sublayers: done in step 3 (`hook and threads`, `crystal 1`–`crystal 4`). Each crystal spins; the whole-mobile sway is on hold (Ari 2026-12-05).
 - Labels are done in step 3.
 - Checkpoint: normal, both bites, empty rack.
 
@@ -241,9 +241,10 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
   - Ari's marks on her picture (2026-11-24): the band's two edges are right. The upper edge runs from the top right across the top of the bookshelf, then down-left across the cupboards to the left edge (about y 222); the lower edge runs from the top of the whiteboard down-left across the wall above the cork board (about y 266 at the left edge). Both lead back to the top of the window frame. Remove the sharper beam from the window down across the whiteboard and mixer (her cross-hatched marks).
 - **Lights on at night:** Ari wants it; mocked only (on PLAN.md's Later list).
 
-**6. Rainbows: wall only** (Ari 2026-11-22)
-- `rainbows-am`, `rainbows-noon`, `rainbows-pm` inside `wall`, above the wall fill, behind every object; placed differently for each time of day (no sunbeam, 2026-11-24). Flat see-through colour bands and a few flecks, no blur.
-- Nothing on objects, so the whole set can swing with the mobile (Ari confirmed again 2026-12-04).
+**6. Rainbows** (wall only until 2026-12-05; Ari then went back to the original plan)
+- One group `rainbows` in the scene, above `eclair 3 bite 2` and below `window`, holding `rainbows-am`, `rainbows-noon`, `rainbows-pm`; placed differently for each time of day (no sunbeam, 2026-11-24). `rainbows-pm` is the golden-hour set. Flat see-through colour bands and a few flecks; blur is Ari's open choice in `STEP6-BRIEF.md`.
+- Where they land: the visible wall, a band across the whiteboard, curved glints on the mixer bowl; the golden set also scatters over the idea board and bookshelf (Ari 2026-12-05). Not on the window glass or the counter. Each sliver is drawn only where its surface shows, since the group is in front of the objects.
+- No swinging for now (Ari 2026-12-05): the rainbows don't move with the mobile, and the mobile doesn't sway. Ari may bring it back later.
 - **Look: Ari's pictures** in `design/kitchen-w1/refs/` (`day-rainbows-1`, `day-rainbows-2`, `golden-rainbows`; the `no-rainbows` ones show the same scene without): many small, thin slivers near the window, fanning out from it. Not v17's arcs and beams (a 2026-12-03 mock built from v17's code was the wrong source and is dropped).
 - Checkpoint: each rainbow set alone, and rainbows off.
 - **Who (2026-12-04):** Ari draws step 6 in Figma (Claude's mocks weren't close enough), from `STEP6-BRIEF.md`; Claude checks the export.
@@ -256,6 +257,8 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
 **8. Final checks and export**: as in the Figma agent's plan (sizes, independent toggles, empty rack, one `glass`, crystal sublayers, labels outlined, exact names, no leftovers), exported with ids on. Claude lists the real exported ids. Then `source.svg` / `source.png` are replaced and #182 (prep script) picks up from there.
 
 ## Log
+
+- 2026-12-05: Ari dropped the wall-only rule and went back to the original plan: rainbows also on the mixer bowl and across the whiteboard, and the golden set scatters over the idea board and bookshelf like her picture. Swinging is on hold (rainbows and mobile). The rainbows move out of `wall` into a `rainbows` group above the objects. Her six pictures are on the Figma page `step 6 refs` (`155:2`). `STEP6-BRIEF.md` rewritten.
 
 - 2026-12-04: Ari didn't like the sliver mock (not close enough to her pictures); she'll draw the rainbows in Figma. `STEP6-BRIEF.md` lists what to make, with a prompt for a Figma agent and one open choice (blur or not).
 
