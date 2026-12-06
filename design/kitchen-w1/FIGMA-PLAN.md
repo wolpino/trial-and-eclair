@@ -12,7 +12,7 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 4 | Separate controllable artwork (eclairs, bites, glass, crystals) | ✅ export checked 2026-11-24 (`Clip path group(3).svg`); Ari approved |
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
 | 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list. Step 7 is next |
-| 7 | Golden hour overlay | ⏳ |
+| 7 | Golden hour overlay | 🖊 drawn 2026-12-06; waiting for Ari's look |
 | 8 | Final checks and SVG export | ⏳ |
 
 Who: Claude in Claude Code, through the Figma connector (`use_figma`), working in Ari's file: https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen (file key `rLs6mufI8lyTcrEvitPSMx`). The Figma agent's original plan is replaced by this one.
@@ -255,6 +255,18 @@ The plan when they come back (wall only until 2026-12-05; Ari then went back to 
 - `golden hour`: one separate, see-through warm overlay that can be switched on and off, no filters; outlines stay readable (rainbows are parked; when they come back they must read under it too).
 - Code shows it from 4 pm until evening starts. No object-by-object relighting unless Ari asks.
 - Checkpoint: golden hour on and off; off restores the normal palette.
+
+### Step 7 progress (2026-12-06)
+
+Rollback: page `backup before step 7` (`169:2`, drawing copy `169:3`). Size check: `1:2` was 868 × 484.5 at 0, 0.
+
+Drawn from Ari's marks (step 5 notes) and `refs/golden-no-rainbows`. Flat shapes and blend modes only, like `evening light`:
+- `golden hour` (`170:6`), in the scene just below `evening light`:
+  - `golden shade` (`170:5`): the whole drawing minus the wedge and minus copies of the 25 `glass` shapes (boolean subtract), `#e8a56b` at 60%, Multiply. The warm shade outside the light; the glass stays bright.
+  - `golden light` (`170:2`): the wedge, a triangle from the top of the window frame (690, 58) to the left edge at y 222 and y 266, `#ffd49a` at 40%, Multiply.
+- `golden shadows` (`170:12`), in the scene right after `counter`, so it lies under every object: long shadows down-left, `#c08a5e` at 50%, Multiply. `ideas long shadow` and `whiteboard long shadow` (on the wall, 18 px left and 4 px down from each frame's left edge); `mixer`, `journals` and `box long shadow` (on the counter, reaching left half the object's width). Code shows it with `golden hour`.
+- Golden hour off (both groups hidden) against the backup, with night, rainbows and bites hidden in both: 2 px changed (whiteboard bottom edge, renderer noise).
+- Found: the scene has a `rainbows` group (`167:1803`, `rainbows-am`/`-noon`/`-pm`, 300 shapes, visible), left from step 6. Step 6 is parked, so it should be hidden or removed before export; Ari's call.
 
 **8. Final checks and export**: as in the Figma agent's plan (sizes, independent toggles, empty rack, one `glass`, crystal sublayers, labels outlined, exact names, no leftovers), exported with ids on. Claude lists the real exported ids. Then `source.svg` / `source.png` are replaced and #182 (prep script) picks up from there.
 
