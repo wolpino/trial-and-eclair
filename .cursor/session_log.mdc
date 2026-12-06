@@ -17,7 +17,7 @@ For agents: read the top 1–3 entries at session start. Parse `AGENT_CONTEXT` H
 | **Session** | `2026-12-06` (Figma step 7) |
 | **Project** | trial-and-eclair |
 | **Mode** | Claude Code (desktop), Opus, Figma connector |
-| **Outcome** | partial (golden hour redrawn; waiting for Ari's read-back) |
+| **Outcome** | partial (picture-saving rules in; golden hour still wrong, Ari starting a new chat) |
 
 ### Intent
 Step 7 of `design/kitchen-w1/FIGMA-PLAN.md` (golden hour). Then, on Ari's request, find why a rejected version came back and stop it repeating.
@@ -26,15 +26,15 @@ Step 7 of `design/kitchen-w1/FIGMA-PLAN.md` (golden hour). Then, on Ari's reques
 - Step 6 PR #190 was already merged; branched `docs/kitchen-w1-figma-step7` from staging-render.
 - First drawing was the thin wedge Ari rejected on 2026-11-24. Cause: the step 5 note added "both edges lead back to the top of the window frame" (Claude's guess) and Ari's marked picture lived only in the chat.
 - Recovered her marked picture and the rejected mocks from the step 5 transcript; saved in `design/kitchen-w1/refs/` with `README.md` quoting her words. Notes in FIGMA-PLAN and REFERENCE corrected.
-- Redrew `golden hour` (`173:67`) and `golden shadows` (`173:73`) from her traced lines; off check 2 px (noise). Right-end closing of the band is Claude's reading, flagged.
+- Redrew `golden hour` (`173:67`) and `golden shadows` (`173:73`) from her traced lines: Ari, "a large too light colored blob". Shown G1/G2 from 24 Nov: "neither are correct". All versions are in `refs/rejected/` with her words.
 - New rule in CLAUDE.md + memory `save-every-picture`; hook `.claude/hooks/save-pictures-reminder.sh` (UserPromptSubmit) reminds to save pictures; its log shows whether the app passes pictures to hooks.
 - Found in Figma, not done by Claude: `rainbows` group gone from the scene, `evening light` hidden.
 
 <!-- AGENT_CONTEXT_START -->
 **Keywords:** Figma step 7, golden hour, golden-marks, refs README, save every picture, hook
 **Files:** design/kitchen-w1/FIGMA-PLAN.md, design/kitchen-w1/refs/README.md, docs/design/REFERENCE.md, CLAUDE.md, .claude/settings.json, .claude/hooks/save-pictures-reminder.sh
-**Do not redo:** golden hour as a wedge/triangle from one point (rejected 2026-11-24 and 2026-12-06); golden light from the picture's top-right corner; any golden shape not taken from `refs/golden-marks-2026-11-24.webp`
-**Resume with:** Ari's read-back of the redrawn golden hour (check `refs/golden-v3-check-2026-12-06.png`; confirm the band's right-end closing); turn `evening light` back on; ask Ari about the missing `rainbows` group; then her export and step 8. Check `.claude/hooks/save-pictures-reminder.log` after her next picture.
+**Do not redo:** any golden version in `design/kitchen-w1/refs/rejected/` (corner band, G1/G2 wedge, thin wedge, traced band); don't treat Ari's pink lines as the light's edges; don't mock golden hour before Ari has described or drawn what she wants
+**Resume with:** step 7 golden hour from scratch: read `design/kitchen-w1/refs/README.md` and look at every rejected picture, then ask Ari to describe or draw the light before mocking. Delete `golden hour` (`173:67`) and `golden shadows` (`173:73`) in Figma before drawing. `evening light` is hidden and the `rainbows` group is gone from the scene (not done by Claude; ask Ari). After her next picture, check `.claude/hooks/save-pictures-reminder.log` to see if the hook sees pictures.
 <!-- AGENT_CONTEXT_END -->
 
 ---

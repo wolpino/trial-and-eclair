@@ -15,5 +15,11 @@ Every picture Ari sends or marks is saved here in the same turn (rule in `CLAUDE
 ## Rejected (don't redo)
 
 - `rejected/2026-11-24-night-and-golden-corner-band.png` (bottom row): golden light from the top-right corner of the picture. Ari: "should come from the top of the right window frame not top right corner of the image".
-- `rejected/2026-11-24-golden-g1-g2-wedge.png`: a thin wedge fanning from one point at the top of the window frame. Ari corrected it with `golden-marks-2026-11-24`.
+- `rejected/2026-11-24-golden-g1-g2-wedge.png` (whole sheet, with Ari's picture on the left) and `rejected/2026-11-24-golden-g1-g2-wedge-large.png` (G1 and G2 enlarged): a wedge fanning from the top of the window frame; G2 adds the cork board's long shadow. These were the last golden mocks before Ari's marks. Ari, 2026-12-06, shown both: "neither are correct".
 - `rejected/2026-12-06-golden-thin-wedge.png`: the same thin wedge, drawn again in Figma step 7 from a note that said both edges "lead back to the top of the window frame" (Claude's guess, never Ari's). Ari: "we already went through this version of golden hour where the thin triangle of light is wrong and another version that had two angles of light coming through the window".
+- `rejected/2026-12-06-golden-traced-band-check.png`: a band whose edges trace Ari's two pink lines (left: her picture; right: the redraw with her lines on top). Ari: "this is very wrong. there is just a large too light colored blob."
+
+## Still open (2026-12-06)
+
+No golden-hour version is right yet. Ari ended the session to start fresh. What's known for sure is only in her words above and her two pictures (`golden-no-rainbows`, `golden-marks-2026-11-24`). The next session should ask Ari to describe or draw the light before mocking anything, and read every rejected picture here first.
+

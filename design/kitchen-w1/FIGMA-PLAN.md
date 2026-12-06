@@ -12,7 +12,7 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 4 | Separate controllable artwork (eclairs, bites, glass, crystals) | ✅ export checked 2026-11-24 (`Clip path group(3).svg`); Ari approved |
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
 | 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list. Step 7 is next |
-| 7 | Golden hour overlay | 🖊 redrawn 2026-12-06 from Ari's lines (`refs/golden-marks-2026-11-24.webp`); waiting for her read-back |
+| 7 | Golden hour overlay | ❌ open: three tries rejected (Ari 2026-12-06, "neither are correct"); start by asking Ari, see `refs/README.md` |
 | 8 | Final checks and SVG export | ⏳ |
 
 Who: Claude in Claude Code, through the Figma connector (`use_figma`), working in Ari's file: https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen (file key `rLs6mufI8lyTcrEvitPSMx`). The Figma agent's original plan is replaced by this one.
@@ -263,17 +263,19 @@ Rollback: page `backup before step 7` (`169:2`, drawing copy `169:3`). Size chec
 
 **First try today (rejected):** a thin wedge from one point (690, 58), built from a note that said both edges "lead back to the top of the window frame". That was Claude's guess; Ari had already rejected it on 2026-11-24 (G1/G2). Picture: `refs/rejected/2026-12-06-golden-thin-wedge.png`.
 
-**Redrawn from Ari's lines** (traced on her picture, matched to `golden-no-rainbows` at 0.91 correlation, then scaled to the drawing):
+**Second try today (rejected: Ari "this is very wrong. there is just a large too light colored blob.")** Redrawn from Ari's lines (traced on her picture, matched to `golden-no-rainbows` at 0.91 correlation, then scaled to the drawing):
 - `golden hour` (`173:67`), just below `evening light`:
   - `golden light` (`173:38`): the band, `#ffd49a` at 40%, Multiply. Upper edge = Ari's upper line point for point (flat at y 35 from x 720 to 490 over the bookshelf top, then down-left to (0, 216)); lower edge = Ari's lower line point for point (from (0, 268), sagging to y ≈ 238 around x 330, up to the whiteboard's top right at (562, 192)).
   - `golden shade` (`173:41`): the whole drawing minus the band and minus copies of the 25 `glass` shapes, `#e8a56b` at 60%, Multiply. The crossed-out beam (over the whiteboard and mixer) is in this shade.
 - `golden shadows` (`173:73`), right after `counter` (under every object), `#c08a5e` at 50%, Multiply: `ideas long shadow` and `whiteboard long shadow` (18 px left, 6 px down), `mixer`, `journals`, `box long shadow` on the counter.
-- Check: `refs/golden-v3-check-2026-12-06.png` puts Ari's pink lines over the new render. Golden hour off against the backup: 2 px changed (whiteboard bottom edge, renderer noise).
+- Check: `refs/rejected/2026-12-06-golden-traced-band-check.png` puts Ari's pink lines over the new render. Golden hour off against the backup: 2 px changed (whiteboard bottom edge, renderer noise).
 
 **Claude's reading, not confirmed by Ari:**
 - The band's right end. Ari's lines stop at x ≈ 720 (top) and the whiteboard's top right (bottom); the band is closed by going up the window's left side to the frame top (562, 192) → (684, 132) → (684, 54) → (720, 54).
 - Her lines are followed as drawn, wobbles included, rather than straightened.
 - Strength of the shade and light, and the shadow shapes, are carried over from the first try.
+
+**State at end of session (2026-12-06):** Ari was shown G1 and G2 (24 Nov) and said "neither are correct". No golden version is right. The Figma file still holds the rejected second try, `golden hour` (`173:67`) and `golden shadows` (`173:73`): delete both before drawing again (rollback page `backup before step 7`). Next: ask Ari to describe or draw the light before any mock; read `refs/README.md` and every picture in `refs/rejected/` first.
 
 Found in Figma during this step, not done by Claude: the `rainbows` group (`167:1803`) is no longer in the scene, and `evening light` is hidden. `evening light` must be visible again before export.
 
