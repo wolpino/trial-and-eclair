@@ -16,7 +16,7 @@ Read, in this order: **`docs/design/REFERENCE.md`** (what everything looks like 
 >
 > **Check by picture:** render `kitchen.svg` and diff it against `source.png`. Show Ari the shots before calling it done.
 >
-> **Ari is doing one more Figma pass.** Use the newest `source.svg`; skip any prep step its layers already handle. No sunbeam (Ari 2026-11-24). Rainbows are drawn layers `rainbows-am/noon/pm` in one `rainbows` group above the objects (wall, whiteboard, mixer bowl; golden set also idea board and bookshelf), cross-faded by code, no swinging (REFERENCE.md).
+> **Ari is doing one more Figma pass.** Use the newest `source.svg`; skip any prep step its layers already handle. No sunbeam (Ari 2026-11-24). No rainbows for now (parked 2026-12-05, PLAN.md Later list) and no swinging; the crystals still spin (REFERENCE.md).
 
 ## Step 2 — test piece, issue #180 (after #182 is merged)
 

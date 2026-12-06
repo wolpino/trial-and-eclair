@@ -11,7 +11,7 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 3 | Finish the underlying artwork | ✅ export checked 2026-11-23 (`Clip path group.svg`); Ari approved |
 | 4 | Separate controllable artwork (eclairs, bites, glass, crystals) | ✅ export checked 2026-11-24 (`Clip path group(3).svg`); Ari approved |
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
-| 6 | Rainbows (wall, whiteboard, mixer bowl; golden set also idea board and bookshelf) | ⏳ |
+| 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list. Step 7 is next |
 | 7 | Golden hour overlay | ⏳ |
 | 8 | Final checks and SVG export | ⏳ |
 
@@ -241,7 +241,9 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
   - Ari's marks on her picture (2026-11-24): the band's two edges are right. The upper edge runs from the top right across the top of the bookshelf, then down-left across the cupboards to the left edge (about y 222); the lower edge runs from the top of the whiteboard down-left across the wall above the cork board (about y 266 at the left edge). Both lead back to the top of the window frame. Remove the sharper beam from the window down across the whiteboard and mixer (her cross-hatched marks).
 - **Lights on at night:** Ari wants it; mocked only (on PLAN.md's Later list).
 
-**6. Rainbows** (wall only until 2026-12-05; Ari then went back to the original plan)
+**6. Rainbows: parked 2026-12-05 (Ari).** Drawing them wasn't working; Wave 1 goes on without them (PLAN.md Later list). Nothing below is drawn; it's kept for when they come back, with `STEP6-BRIEF.md` and the Figma page `step 6 refs`. Step 8's checks skip rainbows.
+
+The plan when they come back (wall only until 2026-12-05; Ari then went back to the original plan):
 - One group `rainbows` in the scene, above `eclair 3 bite 2` and below `window`, holding `rainbows-am`, `rainbows-noon`, `rainbows-pm`; placed differently for each time of day (no sunbeam, 2026-11-24). `rainbows-pm` is the golden-hour set. Flat see-through colour bands and a few flecks; blur is Ari's open choice in `STEP6-BRIEF.md`.
 - Where they land: the visible wall, a band across the whiteboard, curved glints on the mixer bowl; the golden set also scatters over the idea board and bookshelf (Ari 2026-12-05). Not on the window glass or the counter. Each sliver is drawn only where its surface shows, since the group is in front of the objects.
 - No swinging for now (Ari 2026-12-05): the rainbows don't move with the mobile, and the mobile doesn't sway. Ari may bring it back later.
@@ -250,13 +252,15 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
 - **Who (2026-12-04):** Ari draws step 6 in Figma (Claude's mocks weren't close enough), from `STEP6-BRIEF.md`; Claude checks the export.
 
 **7. Golden hour, from 4 pm local time** (Ari 2026-11-22)
-- `golden hour`: one separate, see-through warm overlay that can be switched on and off, no filters; outlines and rainbows stay readable.
+- `golden hour`: one separate, see-through warm overlay that can be switched on and off, no filters; outlines stay readable (rainbows are parked; when they come back they must read under it too).
 - Code shows it from 4 pm until evening starts. No object-by-object relighting unless Ari asks.
-- Checkpoint: golden hour with and without rainbows; off restores the normal palette.
+- Checkpoint: golden hour on and off; off restores the normal palette.
 
 **8. Final checks and export**: as in the Figma agent's plan (sizes, independent toggles, empty rack, one `glass`, crystal sublayers, labels outlined, exact names, no leftovers), exported with ids on. Claude lists the real exported ids. Then `source.svg` / `source.png` are replaced and #182 (prep script) picks up from there.
 
 ## Log
+
+- 2026-12-05: rainbows parked (Ari): drawing them wasn't working, and adding them later is small since nothing depends on them. Step 7 (golden hour) is next. No swinging either (on the Later list with the rainbows).
 
 - 2026-12-05: Ari dropped the wall-only rule and went back to the original plan: rainbows also on the mixer bowl and across the whiteboard, and the golden set scatters over the idea board and bookshelf like her picture. Swinging is on hold (rainbows and mobile). The rainbows move out of `wall` into a `rainbows` group above the objects. Her six pictures are on the Figma page `step 6 refs` (`155:2`). `STEP6-BRIEF.md` rewritten.
 
