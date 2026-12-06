@@ -12,7 +12,7 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 4 | Separate controllable artwork (eclairs, bites, glass, crystals) | ✅ export checked 2026-11-24 (`Clip path group(3).svg`); Ari approved |
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
 | 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list. Step 7 is next |
-| 7 | Golden hour overlay | 🖊 drawn 2026-12-06; waiting for Ari's look |
+| 7 | Golden hour overlay | 🖊 redrawn 2026-12-06 from Ari's lines (`refs/golden-marks-2026-11-24.webp`); waiting for her read-back |
 | 8 | Final checks and SVG export | ⏳ |
 
 Who: Claude in Claude Code, through the Figma connector (`use_figma`), working in Ari's file: https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen (file key `rLs6mufI8lyTcrEvitPSMx`). The Figma agent's original plan is replaced by this one.
@@ -237,11 +237,10 @@ Rollback: page `backup before step 5` (`125:2`, drawing copy `125:3`). Size chec
   - **Right end:** the light stops at the library's bottom-right corner (x 623, Ari's pink dot), where the cabinet shadow ends; the pool's right side runs from there to x 683 at the counter front. Left end unchanged (x 40).
   - Day view with `evening light` hidden: 0 px changed.
 - Note: with every layer visible, Figma shows the night view (and the eclair bite layers); hide `evening light` to work on the day view, and turn it back on before exporting.
-- **Golden hour (step 7), decided from Ari's picture:** a warm overlay, a wedge of low light fanning out from the top of the window frame (about x 690, y 58; Ari: not the corner of the picture) across the wall and cork board, warm shade outside it, and long shadows falling down-left (mocks G1/G2). No beam from the window down across the whiteboard.
-  - Ari's marks on her picture (2026-11-24): the band's two edges are right. The upper edge runs from the top right across the top of the bookshelf, then down-left across the cupboards to the left edge (about y 222); the lower edge runs from the top of the whiteboard down-left across the wall above the cork board (about y 266 at the left edge). Both lead back to the top of the window frame. Remove the sharper beam from the window down across the whiteboard and mixer (her cross-hatched marks).
+- **Golden hour (step 7): corrected 2026-12-06, see step 7.** The note that stood here said the band was "a wedge … fanning out from the top of the window frame" and that both edges "lead back to the top of the window frame". That was Claude's guess, not Ari's, and it turned her wide band back into the thin wedge she had just corrected (G1/G2). The truth is Ari's marked picture, `refs/golden-marks-2026-11-24.webp`, with her words in `refs/README.md`.
 - **Lights on at night:** Ari wants it; mocked only (on PLAN.md's Later list).
 
-**6. Rainbows: parked 2026-12-05 (Ari).** Drawing them wasn't working; Wave 1 goes on without them (PLAN.md Later list). Nothing below is drawn; it's kept for when they come back, with `STEP6-BRIEF.md` and the Figma page `step 6 refs`. Step 8's checks skip rainbows.
+**6. Rainbows: parked 2026-12-05 (Ari).** Drawing them wasn't working; Wave 1 goes on without them (PLAN.md Later list). Correction 2026-12-06: the scene does hold a visible `rainbows` group (`167:1803`: `rainbows-am`, `-noon`, `-pm`, about 300 shapes) left from the step 6 attempt; hide or delete it before the step 8 export (Ari's call). The plan below is kept for when they come back, with `STEP6-BRIEF.md` and the Figma page `step 6 refs`. Step 8's checks skip rainbows.
 
 The plan when they come back (wall only until 2026-12-05; Ari then went back to the original plan):
 - One group `rainbows` in the scene, above `eclair 3 bite 2` and below `window`, holding `rainbows-am`, `rainbows-noon`, `rainbows-pm`; placed differently for each time of day (no sunbeam, 2026-11-24). `rainbows-pm` is the golden-hour set. Flat see-through colour bands and a few flecks; blur is Ari's open choice in `STEP6-BRIEF.md`.
@@ -260,17 +259,27 @@ The plan when they come back (wall only until 2026-12-05; Ari then went back to 
 
 Rollback: page `backup before step 7` (`169:2`, drawing copy `169:3`). Size check: `1:2` was 868 × 484.5 at 0, 0.
 
-Drawn from Ari's marks (step 5 notes) and `refs/golden-no-rainbows`. Flat shapes and blend modes only, like `evening light`:
-- `golden hour` (`170:6`), in the scene just below `evening light`:
-  - `golden shade` (`170:5`): the whole drawing minus the wedge and minus copies of the 25 `glass` shapes (boolean subtract), `#e8a56b` at 60%, Multiply. The warm shade outside the light; the glass stays bright.
-  - `golden light` (`170:2`): the wedge, a triangle from the top of the window frame (690, 58) to the left edge at y 222 and y 266, `#ffd49a` at 40%, Multiply.
-- `golden shadows` (`170:12`), in the scene right after `counter`, so it lies under every object: long shadows down-left, `#c08a5e` at 50%, Multiply. `ideas long shadow` and `whiteboard long shadow` (on the wall, 18 px left and 4 px down from each frame's left edge); `mixer`, `journals` and `box long shadow` (on the counter, reaching left half the object's width). Code shows it with `golden hour`.
-- Golden hour off (both groups hidden) against the backup, with night, rainbows and bites hidden in both: 2 px changed (whiteboard bottom edge, renderer noise).
-- Found: the scene has a `rainbows` group (`167:1803`, `rainbows-am`/`-noon`/`-pm`, 300 shapes, visible), left from step 6. Step 6 is parked, so it should be hidden or removed before export; Ari's call.
+**Ari said** (2026-11-24, with `refs/golden-marks-2026-11-24.webp`; full quotes in `refs/README.md`): "the golden hour should still have the long shadows and light coming from the top of the frame and cutting across the wall and corkboard. the beam that need to be removed is the one that goes down from the window across the white board." / "should come from the top of the right window frame not top right corner of the image" / "the line that goes actoss the bookshelf and wall is correct, the sharper shadow with the pink cross lines is the one that should be removed". 2026-12-06: the thin triangle and the two-angle version are wrong.
 
-**8. Final checks and export**: as in the Figma agent's plan (sizes, independent toggles, empty rack, one `glass`, crystal sublayers, labels outlined, exact names, no leftovers), exported with ids on. Claude lists the real exported ids. Then `source.svg` / `source.png` are replaced and #182 (prep script) picks up from there.
+**First try today (rejected):** a thin wedge from one point (690, 58), built from a note that said both edges "lead back to the top of the window frame". That was Claude's guess; Ari had already rejected it on 2026-11-24 (G1/G2). Picture: `refs/rejected/2026-12-06-golden-thin-wedge.png`.
+
+**Redrawn from Ari's lines** (traced on her picture, matched to `golden-no-rainbows` at 0.91 correlation, then scaled to the drawing):
+- `golden hour` (`173:67`), just below `evening light`:
+  - `golden light` (`173:38`): the band, `#ffd49a` at 40%, Multiply. Upper edge = Ari's upper line point for point (flat at y 35 from x 720 to 490 over the bookshelf top, then down-left to (0, 216)); lower edge = Ari's lower line point for point (from (0, 268), sagging to y ≈ 238 around x 330, up to the whiteboard's top right at (562, 192)).
+  - `golden shade` (`173:41`): the whole drawing minus the band and minus copies of the 25 `glass` shapes, `#e8a56b` at 60%, Multiply. The crossed-out beam (over the whiteboard and mixer) is in this shade.
+- `golden shadows` (`173:73`), right after `counter` (under every object), `#c08a5e` at 50%, Multiply: `ideas long shadow` and `whiteboard long shadow` (18 px left, 6 px down), `mixer`, `journals`, `box long shadow` on the counter.
+- Check: `refs/golden-v3-check-2026-12-06.png` puts Ari's pink lines over the new render. Golden hour off against the backup: 2 px changed (whiteboard bottom edge, renderer noise).
+
+**Claude's reading, not confirmed by Ari:**
+- The band's right end. Ari's lines stop at x ≈ 720 (top) and the whiteboard's top right (bottom); the band is closed by going up the window's left side to the frame top (562, 192) → (684, 132) → (684, 54) → (720, 54).
+- Her lines are followed as drawn, wobbles included, rather than straightened.
+- Strength of the shade and light, and the shadow shapes, are carried over from the first try.
+
+Found in Figma during this step, not done by Claude: the `rainbows` group (`167:1803`) is no longer in the scene, and `evening light` is hidden. `evening light` must be visible again before export.
 
 ## Log
+
+- 2026-12-06: step 7 started on `docs/kitchen-w1-figma-step7`. The first golden hour repeated the thin wedge Ari rejected on 2026-11-24: the step 5 note had added "both edges lead back to the top of the window frame" (Claude's guess) and her marked picture was never saved. Saved it (`refs/golden-marks-2026-11-24.webp`, `refs/README.md`, `refs/rejected/`), corrected the notes, and redrew the band from her traced lines. New rules in CLAUDE.md, memory and a UserPromptSubmit hook so every picture is saved the same turn.
 
 - 2026-12-05: rainbows parked (Ari): drawing them wasn't working, and adding them later is small since nothing depends on them. Step 7 (golden hour) is next. No swinging either (on the Later list with the rainbows).
 

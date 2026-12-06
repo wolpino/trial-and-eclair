@@ -54,4 +54,9 @@ cd frontend && npm run test:e2e     # Playwright
 - API errors use the one shape in README "API errors": raise `config.exceptions.UserFacingError` subclasses, never put exception text in a response, and read errors on the frontend only through `toApiError`.
 - At the end of a session, add an entry to `.cursor/session_log.mdc` and update `README.md` / `docs/PRD.md` status if a phase changed. If an endpoint or field changed, update the README API tables too.
 - In GitHub Actions on issue N: if a `claude/issue-N-*` branch already exists (`git ls-remote --heads origin 'claude/issue-N-*'`), continue the newest one instead of starting over: `git fetch origin <branch>:<branch>`, `git switch <branch>`, and push to that branch by name. Run `python manage.py test` and `npm --prefix frontend run build` (plus `npm --prefix frontend run test:e2e` if the UI changed) before every push.
+- **Design pictures and decisions (added 2026-12-06 after golden hour was lost twice):**
+  - Every picture Ari sends or marks is saved in the repo in the same turn: the step's `refs/` folder (for Wave 1, `design/kitchen-w1/refs/`), named with the date, listed in that folder's `README.md` with Ari's words quoted exactly. Mocks she rejects go in `refs/rejected/` with her words on why. A chat-only picture is lost when the session ends.
+  - In plan notes, keep **Ari said** (quoted, with the saved picture) apart from **Claude's reading** (labelled as such). A reading becomes a decision only after Ari confirms it.
+  - End each design round with a read-back: show Ari the decision as written, with its picture, and get her yes before the session ends.
+  - Before drawing, check the notes against the saved pictures. If they disagree, or the numbers don't fit together, stop and ask; don't pick one.
 - Decisions go in `docs/decisions/NNN-short-name.md` (Context, Options, Decision, Consequences, Revisit when).
