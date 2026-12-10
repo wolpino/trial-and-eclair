@@ -22,3 +22,5 @@ Full views: [A](A.png), [B](B.png), [C](C.png), [D](D.png). Re-make with `node d
 ![C before and after](C-before-after.png)
 
 Full view: [C2.png](C2.png).
+
+**Read-back confirmed (2026-12-10).** Ari: "Yes, that's right".
