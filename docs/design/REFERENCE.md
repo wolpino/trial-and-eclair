@@ -8,7 +8,7 @@ History (every version, every option Ari turned down) is in the archives listed 
 
 | Surface | Final version | Picture | Source |
 |---|---|---|---|
-| **Kitchen drawing, wide screens** | **Wave 1 trace**, adopted 2026-11-21 (replaces the v17 drawing; prep script not written yet) | [source.png](../../design/kitchen-w1/source.png) | `design/kitchen-w1/source.svg` (Ari's Figma export with named layers; never edit by hand) |
+| **Kitchen drawing, wide screens** | **Wave 1 trace**, adopted 2026-11-21 (replaces the v17 drawing); Figma finish approved 2026-12-10 (FIGMA-PLAN step 8); prep script not written yet | [source.png](../../design/kitchen-w1/source.png) | `design/kitchen-w1/source.svg` (Ari's Figma export with named layers; never edit by hand) |
 | **Kitchen behaviour** | Plate XII v17, signed off 2026-11-20: what each object does is unchanged | below | `design/plate-xii/sections/005-traced.html`. Page: https://claude.ai/artifact/JpRfR1F4DZCy9ctDCezeZj |
 | **Open views** (recipe box, notebook, ideas, whiteboard, sign in, account, front page, not found) | Plate XI v2, signed off 2026-11-17, carried as drawn | Plate XI page: https://claude.ai/artifact/8eaxCBnwujNi1zg945oDBL | `design/plate-xi/sections/` |
 | **Library view** (`/library`) | Phone Plate v5: one page, cookbook spines on top, reference cards below | [lib_main.png](../../design/phone/shots/v5/lib_main.png) | `design/phone/sections/06-library.html` |
@@ -22,11 +22,11 @@ Where Plate XI or the phone plate shows the **kitchen itself**, the Wave 1 drawi
 
 ![Wave 1 kitchen](../../design/kitchen-w1/source.png)
 
-Same room, objects and places as v17, redrawn by Ari in one style. `source.svg` is 868 × 485, about 500 KB, 1,284 paths, with no filters, images or transforms. Each object is a named layer: `box`, `notebook`, `journals` (with `Trial`), `ideas` (with `Ideas`), `whiteboard` (with `Next up`), `library` (with `THE LIBRARY`), `clipboard` (with `Kitchen log`), `cupboard`, `jar labels`, `RECIPES`, `mixer`, `crystal`, `rack`, `window`, `cabinets`, `counter`, `wall`. Eclair pieces are named `eclair 1`, `eclair 2` and `eclair 3`.
+Same room, objects and places as v17, redrawn by Ari in one style. `source.svg` is 868 × 485, about 940 KB, 1,334 paths, with no filters, images or live text (export approved 2026-12-10; `source.png` is its day view at 2×, evening light and eclair 3's bites hidden). Each object is a named layer: `box`, `notebook`, `journals` (with `Trial`), `ideas` (with `Ideas`), `whiteboard` (with `Next up`), `library` (with `THE LIBRARY`), `clipboard` (with `Kitchen log`), `cupboard`, `jar labels`, `RECIPES`, `mixer`, `crystal`, `rack`, `window`, `cabinets`, `counter`, `wall`. Eclair pieces are named `eclair 1`, `eclair 2` and `eclair 3`.
 
 Changes from v17's look: one "Trial" composition book (not a "Trials" stack), no sunbeam (removed 2026-11-24, see below), a hanging crystal mobile (kept, Ari 2026-11-21), no rainbows for now (parked 2026-12-05, see below).
 
-**Ari is doing one more Figma pass (2026-11-21).** When the new export arrives, replace `source.svg` and `source.png`. Any prep step below that the export already handles drops out of `prep.cjs`.
+**Ari's Figma pass is done (approved 2026-12-10).** `source.svg` and `source.png` are the final export. Steps 1, 2, 3 and 5 below are now done in the drawing itself (FIGMA-PLAN steps 1–4), so they drop out of `prep.cjs`; check each against `source.svg` before writing the script. The export also has `evening light` (Multiply/Screen), `eclair 3 bite 1` and `bite 2`, all visible: the script and the code decide what shows.
 
 **Not finished in Figma, so a prep script must do it** (`design/kitchen-w1/prep.cjs`, to write; output `kitchen.svg`). Check its output against `source.png` with a pixel diff; only the intended changes may differ:
 1. Move the 25 "Wave 2 … fragments" groups and 36 loose paths into their object's layer by the name before " — " or " / " (for example `eclair 2 / path 5` goes to eclair 2, `window — residual` to window). The stacking order must not change the picture.

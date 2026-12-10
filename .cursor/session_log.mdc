@@ -10,28 +10,29 @@ For agents: read the top 1–3 entries at session start. Parse `AGENT_CONTEXT` H
 
 ---
 
-## 2026-12-10 · Wave 1 Figma step 7: golden hour parked
+## 2026-12-10 · Wave 1 Figma steps 7–8: golden hour parked; drawing final
 
 | Field | Value |
 |-------|-------|
-| **Session** | `2026-12-10` (Figma step 7) |
+| **Session** | `2026-12-10` (Figma steps 7–8) |
 | **Project** | trial-and-eclair |
-| **Mode** | Claude Code (desktop), Opus |
-| **Outcome** | success (golden hour parked; docs only) |
+| **Mode** | Claude Code (desktop), Opus, Figma connector |
+| **Outcome** | success (step 8 approved by Ari; Wave 1 drawing final) |
 
 ### Intent
-Ari: "put golden hour on the list for later with the rainbows".
+Ari: "put golden hour on the list for later with the rainbows", then "Start step 8".
 
 ### Summary
-- Golden hour added to PLAN.md's Later list next to the rainbows; FIGMA-PLAN step 7 and REFERENCE.md marked parked. Wave 1 ships without it.
-- Committed Ari's two 2026-12-06 pictures (`golden-current-status`, `prism-light-study`) and their README lines.
-- Figma not touched: the rejected `golden hour` (`173:67`) and `golden shadows` (`173:73`) are still in the scene; `rainbows` gone and `evening light` hidden (not done by Claude).
+- Golden hour parked on PLAN.md's Later list with the rainbows; FIGMA-PLAN and REFERENCE match. Ari's two 2026-12-06 pictures committed.
+- Step 8 in Figma (rollback page `backup before step 8`, `178:2`): deleted the rejected golden layers, the old plaque pieces (`1:472`–`1:476`) and the scratch pages; outlined the 11 labels with hidden editable copies; `evening light` (`140:33`) visible again. Backups kept (Ari).
+- Ari's export (`~/Downloads/kitchen(1).zip`) checked: same 21 scene layers as step 5, ids on, no text/golden/rainbows; views differ from step 5 only at the plaque top edge and label edge pixels. Ari approved.
+- `design/kitchen-w1/source.svg` and `source.png` replaced with the final export; REFERENCE says prep steps 1, 2, 3, 5 are now done in the drawing.
 
 <!-- AGENT_CONTEXT_START -->
-**Keywords:** golden hour parked, Later list, Figma step 8, kitchen-w1
-**Files:** docs/design/PLAN.md, design/kitchen-w1/FIGMA-PLAN.md, docs/design/REFERENCE.md, design/kitchen-w1/refs/README.md
-**Do not redo:** golden hour mocks (parked; when back, ask Ari to describe or draw first); any version in `design/kitchen-w1/refs/rejected/`
-**Resume with:** step 8 (final checks and SVG export) in FIGMA-PLAN.md. Before export ask Ari: hide or delete the rejected golden layers (`173:67`, `173:73`); make `evening light` visible again. PR for `docs/kitchen-w1-figma-step7` into staging-render not opened yet.
+**Keywords:** Figma step 8, Wave 1 final, source.svg, golden hour parked, prep script
+**Files:** design/kitchen-w1/source.svg, design/kitchen-w1/source.png, design/kitchen-w1/FIGMA-PLAN.md, docs/design/REFERENCE.md, docs/design/PLAN.md
+**Do not redo:** Figma steps 1–8 (approved); golden hour and rainbow mocks (parked); deleting backup pages (Ari keeps them)
+**Resume with:** prep script (issue #182) from the new `source.svg`: check which REFERENCE prep steps are already done in the drawing, then write `design/kitchen-w1/prep.cjs`. PR for `docs/kitchen-w1-figma-step7` into staging-render not opened yet.
 <!-- AGENT_CONTEXT_END -->
 
 ---

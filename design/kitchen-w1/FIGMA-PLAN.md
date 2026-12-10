@@ -13,7 +13,7 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
 | 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list |
 | 7 | Golden hour overlay | ⏸ parked 2026-12-10 (Ari), with the rainbows on PLAN.md's Later list |
-| 8 | Final checks and SVG export | 🔄 export checked 2026-12-10 (`~/Downloads/kitchen(1).zip` → `Clip path group.svg`): passes; waiting for Ari's approval |
+| 8 | Final checks and SVG export | ✅ export checked 2026-12-10 (`~/Downloads/kitchen(1).zip` → `Clip path group.svg`); Ari approved. Now `design/kitchen-w1/source.svg` |
 
 Who: Claude in Claude Code, through the Figma connector (`use_figma`), working in Ari's file: https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen (file key `rLs6mufI8lyTcrEvitPSMx`). The Figma agent's original plan is replaced by this one.
 
@@ -305,7 +305,8 @@ Next: Ari looks in Figma, then exports the drawing as SVG with "Include id attri
 
 ## Log
 
-- 2026-12-10: step 8 export checked: passes. Waiting for Ari's approval; then Wave 1's drawing is final.
+- 2026-12-10: step 8 approved (Ari). Wave 1's drawing is final: the export replaces `source.svg`, and its day view (2×) replaces `source.png`. Next: the prep script (issue #182).
+- 2026-12-10: step 8 export checked: passes.
 - 2026-12-10: step 8 clean-up done (see Step 8 progress). Waiting for Ari's look and export.
 
 - 2026-12-10: golden hour parked (Ari), on PLAN.md's Later list with the rainbows. Step 8 is next. Figma untouched: the rejected golden layers are still in the scene.
