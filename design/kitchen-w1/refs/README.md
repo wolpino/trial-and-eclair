@@ -6,6 +6,8 @@ Every picture Ari sends or marks is saved here in the same turn (rule in `CLAUDE
 
 `day-no-rainbows`, `day-rainbows-1`, `day-rainbows-2`, `golden-no-rainbows`, `golden-rainbows`, `evening`: 1376 × 768, the same framing as the drawing (868 × 484.5, scale 0.6308).
 
+**`evening` is out of date for the window (Ari, 2026-12-10):** "the evening picture you linked is an old one, it still has light coming through the window, which it shouldn't because it's night time." Don't take the night window or glass colour from it. The evening look is the drawn `evening light` layer (FIGMA-PLAN step 5); the glass colour at night is still open.
+
 ## Ari's marks
 
 - `golden-marks-2026-11-24.webp`: Ari's lines on `golden-no-rainbows` (sent 2026-11-24 18:57, saved 2026-12-06). Ari: "the line that goes actoss the bookshelf and wall is correct, the sharper shadow with the pink cross lines is the one that should be removed". Earlier (18:03): "the golden hour should still have the long shadows and light coming from the top of the frame and cutting across the wall and corkboard. the beam that need to be removed is the one that goes down from the window across the white board." And (18:50): "the golden hour shadow should come from the top of the right window frame not top right corner of the image".
