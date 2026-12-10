@@ -12,8 +12,8 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 4 | Separate controllable artwork (eclairs, bites, glass, crystals) | ✅ export checked 2026-11-24 (`Clip path group(3).svg`); Ari approved |
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
 | 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list |
-| 7 | Golden hour overlay | ⏸ parked 2026-12-10 (Ari), with the rainbows on PLAN.md's Later list. Step 8 is next |
-| 8 | Final checks and SVG export | ⏳ |
+| 7 | Golden hour overlay | ⏸ parked 2026-12-10 (Ari), with the rainbows on PLAN.md's Later list |
+| 8 | Final checks and SVG export | 🔄 clean-up done 2026-12-10; waiting for Ari's look in Figma and her export |
 
 Who: Claude in Claude Code, through the Figma connector (`use_figma`), working in Ari's file: https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen (file key `rLs6mufI8lyTcrEvitPSMx`). The Figma agent's original plan is replaced by this one.
 
@@ -279,7 +279,29 @@ Rollback: page `backup before step 7` (`169:2`, drawing copy `169:3`). Size chec
 
 Found in Figma during this step, not done by Claude: the `rainbows` group (`167:1803`) is no longer in the scene, and `evening light` is hidden. `evening light` must be visible again before export.
 
+### Step 8 progress (2026-12-10)
+
+Rollback: page `backup before step 8` (`178:2`, drawing copy `178:3`). Size check: `1:2` was 868 × 484.5 at 0, 0.
+
+**Ari decided (2026-12-10):** delete the rejected golden layers; keep every backup page; the label wording is final, so outline the labels.
+
+Done:
+- Deleted `golden hour` (`173:67`) and `golden shadows` (`173:73`). Their pictures stay in `refs/rejected/`.
+- Deleted the five old library plaque pieces (`1:472`–`1:476`) that sat under the new plaque.
+- Deleted the scratch pages `step 4 preview` and `step 5 zoom`. Backup pages kept (Ari), and so is `step 6 refs`.
+- Labels outlined: Flour, Sugar, Cocoa, Oats, Pecans, Salt, THE LIBRARY, Kitchen log, Ideas, Next up, RECIPES are now vectors with the same names. Each has a hidden editable copy right under it, `label X (editable, hidden)`, like TRIALS (`23:14`, kept). Hidden layers don't export.
+- `evening light` (`140:33`, not `137:32` as the step 5 note says) is visible again for the export.
+- The `rainbows` group (`167:1803`) was already gone (not done by Claude).
+
+Check: day view (evening light hidden) before vs after the plaque and label changes: 16 px changed, all on one row (y 133, x 485–569). That's the top edge of THE LIBRARY plaque, where the old pieces had shown a thin light line; the frame now reads clean. Labels: 0 px.
+
+Scene now: the 18 objects, `eclair 3 bite 1`, `eclair 3 bite 2`, `evening light` last. Only the 12 editable label copies are hidden.
+
+Next: Ari looks in Figma, then exports the drawing as SVG with "Include id attribute" on into `~/Downloads`; Claude checks it (layers, day view against the step 5 export, night, bites, empty rack, no golden or rainbow layers, no `<text>`).
+
 ## Log
+
+- 2026-12-10: step 8 clean-up done (see Step 8 progress). Waiting for Ari's look and export.
 
 - 2026-12-10: golden hour parked (Ari), on PLAN.md's Later list with the rainbows. Step 8 is next. Figma untouched: the rejected golden layers are still in the scene.
 
