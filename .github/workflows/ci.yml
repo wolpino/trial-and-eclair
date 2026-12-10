@@ -58,7 +58,9 @@ jobs:
         run: npm run build
 
   e2e:
-    runs-on: ubuntu-latest
+    # Pinned (#195): ubuntu-26.04 image 20261207 has no Ubuntu apt sources, so Playwright's
+    # --with-deps can't install its fonts. Back to ubuntu-latest once that image is fixed.
+    runs-on: ubuntu-24.04
     needs: [backend, frontend]
     env:
       DEBUG: "True"
