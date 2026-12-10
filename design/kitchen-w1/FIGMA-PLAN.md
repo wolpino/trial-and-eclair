@@ -13,7 +13,7 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
 | 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list |
 | 7 | Golden hour overlay | ⏸ parked 2026-12-10 (Ari), with the rainbows on PLAN.md's Later list |
-| 8 | Final checks and SVG export | 🔄 clean-up done 2026-12-10; waiting for Ari's look in Figma and her export |
+| 8 | Final checks and SVG export | 🔄 export checked 2026-12-10 (`~/Downloads/kitchen(1).zip` → `Clip path group.svg`): passes; waiting for Ari's approval |
 
 Who: Claude in Claude Code, through the Figma connector (`use_figma`), working in Ari's file: https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen (file key `rLs6mufI8lyTcrEvitPSMx`). The Figma agent's original plan is replaced by this one.
 
@@ -299,8 +299,13 @@ Scene now: the 18 objects, `eclair 3 bite 1`, `eclair 3 bite 2`, `evening light`
 
 Next: Ari looks in Figma, then exports the drawing as SVG with "Include id attribute" on into `~/Downloads`; Claude checks it (layers, day view against the step 5 export, night, bites, empty rack, no golden or rainbow layers, no `<text>`).
 
+**Export checked (2026-12-10):** `~/Downloads/kitchen(1).zip`, 09:39, holding `Clip path group.svg` (use this one) and `kitchen.svg` (same drawing on a grey `#F5F5F5` background).
+- **Layers:** 868 × 485; the scene is the 18 objects, `eclair 3 bite 1`, `eclair 3 bite 2`, `evening light`, same order as step 5. Ids on (1414; 5 fewer than step 5, the plaque pieces). No `<text>`, images, filters, golden or rainbow layers. The 12 labels come through as paths with their names as ids. Blend modes: multiply, screen.
+- **Views** rendered in Chromium at 2× against the step 5 export (day, night, bite 1, bite 2, empty rack): 185–219 px changed (at 2×) in each, all in three places: edge pixels on Kitchen log, Sugar and Pecans (the outlining, not visible) and THE LIBRARY plaque's top edge (the old pieces' light sliver is gone). Nothing else changed.
+
 ## Log
 
+- 2026-12-10: step 8 export checked: passes. Waiting for Ari's approval; then Wave 1's drawing is final.
 - 2026-12-10: step 8 clean-up done (see Step 8 progress). Waiting for Ari's look and export.
 
 - 2026-12-10: golden hour parked (Ari), on PLAN.md's Later list with the rainbows. Step 8 is next. Figma untouched: the rejected golden layers are still in the scene.
