@@ -10,6 +10,32 @@ For agents: read the top 1–3 entries at session start. Parse `AGENT_CONTEXT` H
 
 ---
 
+## 2026-12-10 · Wave 1 Figma step 7: golden hour parked
+
+| Field | Value |
+|-------|-------|
+| **Session** | `2026-12-10` (Figma step 7) |
+| **Project** | trial-and-eclair |
+| **Mode** | Claude Code (desktop), Opus |
+| **Outcome** | success (golden hour parked; docs only) |
+
+### Intent
+Ari: "put golden hour on the list for later with the rainbows".
+
+### Summary
+- Golden hour added to PLAN.md's Later list next to the rainbows; FIGMA-PLAN step 7 and REFERENCE.md marked parked. Wave 1 ships without it.
+- Committed Ari's two 2026-12-06 pictures (`golden-current-status`, `prism-light-study`) and their README lines.
+- Figma not touched: the rejected `golden hour` (`173:67`) and `golden shadows` (`173:73`) are still in the scene; `rainbows` gone and `evening light` hidden (not done by Claude).
+
+<!-- AGENT_CONTEXT_START -->
+**Keywords:** golden hour parked, Later list, Figma step 8, kitchen-w1
+**Files:** docs/design/PLAN.md, design/kitchen-w1/FIGMA-PLAN.md, docs/design/REFERENCE.md, design/kitchen-w1/refs/README.md
+**Do not redo:** golden hour mocks (parked; when back, ask Ari to describe or draw first); any version in `design/kitchen-w1/refs/rejected/`
+**Resume with:** step 8 (final checks and SVG export) in FIGMA-PLAN.md. Before export ask Ari: hide or delete the rejected golden layers (`173:67`, `173:73`); make `evening light` visible again. PR for `docs/kitchen-w1-figma-step7` into staging-render not opened yet.
+<!-- AGENT_CONTEXT_END -->
+
+---
+
 ## 2026-12-06 · Wave 1 Figma step 7: golden hour redrawn from Ari's lines; picture-saving rules
 
 | Field | Value |

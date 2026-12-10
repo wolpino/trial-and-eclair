@@ -12,6 +12,12 @@ Every picture Ari sends or marks is saved here in the same turn (rule in `CLAUDE
   - Measured in drawing coordinates (picture matched to `golden-no-rainbows`, correlation 0.91; drawing = (px + 3) × 1.096, (py − 6) × 1.096): upper line flat at y 35 from x ≈ 720 to 490 (the top of the bookshelf), then down-left to the left edge at y 215; lower line from the top right of the whiteboard (≈ 560, 192) down-left to the left edge at y 268 (it sags to y ≈ 238 around x 330). The circle is at the window's upper left (x 688–743, y 93–132). The cross lines (to remove) are over the whiteboard and mixer, x 490–690, y 180–335.
 - `evening-marks-2026-11-24.png`: Ari's marks on the night mock (2026-11-24 18:57). Ari: "the evening light needs two fixes, the gab between the cabinet and the light, and the right end of the light should stop at the edge of the counter, I circled it and put a pink dot there". Done in step 5.
 
+## Ari's pictures (sent 2026-12-06, new session)
+
+- `2026-12-06-golden-current-status.webp`: the kitchen in golden light with rainbows, with the caption "Kitchen. Click the crystal…" (that caption is from `design/plate-xii/sections/005-traced.html`). Ari: "current status has something wrong with the golden hour image. there's sun coming in where it shouldn't."
+- `2026-12-06-prism-light-study.webp`: a sheet "Kitchen Prism Light Study", the same kitchen at three sun angles (morning, midday, late afternoon), each with notes. Ari: "I'm also including more reference images."
+- Claude's reading of these: not written yet; waiting for Ari to say which part of each picture is the reference.
+
 ## Rejected (don't redo)
 
 - `rejected/2026-11-24-night-and-golden-corner-band.png` (bottom row): golden light from the top-right corner of the picture. Ari: "should come from the top of the right window frame not top right corner of the image".

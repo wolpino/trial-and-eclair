@@ -11,8 +11,8 @@ The live plan for finishing the Wave 1 drawing in Figma. **Update this file afte
 | 3 | Finish the underlying artwork | ✅ export checked 2026-11-23 (`Clip path group.svg`); Ari approved |
 | 4 | Separate controllable artwork (eclairs, bites, glass, crystals) | ✅ export checked 2026-11-24 (`Clip path group(3).svg`); Ari approved |
 | 5 | Remove the sunbeam (none, Ari 2026-11-24), plus evening under-cupboard light | ✅ export checked 2026-11-24 (`~/Downloads/kitchen/Clip path group.svg`); Ari approved |
-| 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list. Step 7 is next |
-| 7 | Golden hour overlay | ❌ open: three tries rejected (Ari 2026-12-06, "neither are correct"); start by asking Ari, see `refs/README.md` |
+| 6 | Rainbows | ⏸ parked 2026-12-05 (Ari); on PLAN.md's Later list |
+| 7 | Golden hour overlay | ⏸ parked 2026-12-10 (Ari), with the rainbows on PLAN.md's Later list. Step 8 is next |
 | 8 | Final checks and SVG export | ⏳ |
 
 Who: Claude in Claude Code, through the Figma connector (`use_figma`), working in Ari's file: https://www.figma.com/design/rLs6mufI8lyTcrEvitPSMx/kitchen (file key `rLs6mufI8lyTcrEvitPSMx`). The Figma agent's original plan is replaced by this one.
@@ -250,7 +250,7 @@ The plan when they come back (wall only until 2026-12-05; Ari then went back to 
 - Checkpoint: each rainbow set alone, and rainbows off.
 - **Who (2026-12-04):** Ari draws step 6 in Figma (Claude's mocks weren't close enough), from `STEP6-BRIEF.md`; Claude checks the export.
 
-**7. Golden hour, from 4 pm local time** (Ari 2026-11-22)
+**7. Golden hour, from 4 pm local time** (Ari 2026-11-22). **Parked 2026-12-10 (Ari),** with the rainbows (PLAN.md Later list); Wave 1 goes on without it. The plan and progress below are kept for when it comes back. The rejected `golden hour` (`173:67`) and `golden shadows` (`173:73`) are still in the Figma scene: hide or delete them before the step 8 export (Ari's call). Step 8's checks skip golden hour.
 - `golden hour`: one separate, see-through warm overlay that can be switched on and off, no filters; outlines stay readable (rainbows are parked; when they come back they must read under it too).
 - Code shows it from 4 pm until evening starts. No object-by-object relighting unless Ari asks.
 - Checkpoint: golden hour on and off; off restores the normal palette.
@@ -280,6 +280,8 @@ Rollback: page `backup before step 7` (`169:2`, drawing copy `169:3`). Size chec
 Found in Figma during this step, not done by Claude: the `rainbows` group (`167:1803`) is no longer in the scene, and `evening light` is hidden. `evening light` must be visible again before export.
 
 ## Log
+
+- 2026-12-10: golden hour parked (Ari), on PLAN.md's Later list with the rainbows. Step 8 is next. Figma untouched: the rejected golden layers are still in the scene.
 
 - 2026-12-06: step 7 started on `docs/kitchen-w1-figma-step7`. The first golden hour repeated the thin wedge Ari rejected on 2026-11-24: the step 5 note had added "both edges lead back to the top of the window frame" (Claude's guess) and her marked picture was never saved. Saved it (`refs/golden-marks-2026-11-24.webp`, `refs/README.md`, `refs/rejected/`), corrected the notes, and redrew the band from her traced lines. New rules in CLAUDE.md, memory and a UserPromptSubmit hook so every picture is saved the same turn.
 
