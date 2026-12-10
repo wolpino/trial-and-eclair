@@ -10,6 +10,62 @@ For agents: read the top 1–3 entries at session start. Parse `AGENT_CONTEXT` H
 
 ---
 
+## 2026-12-10 · Wave 1 Figma steps 7–8: golden hour parked; drawing final
+
+| Field | Value |
+|-------|-------|
+| **Session** | `2026-12-10` (Figma steps 7–8) |
+| **Project** | trial-and-eclair |
+| **Mode** | Claude Code (desktop), Opus, Figma connector |
+| **Outcome** | success (step 8 approved by Ari; Wave 1 drawing final) |
+
+### Intent
+Ari: "put golden hour on the list for later with the rainbows", then "Start step 8".
+
+### Summary
+- Golden hour parked on PLAN.md's Later list with the rainbows; FIGMA-PLAN and REFERENCE match. Ari's two 2026-12-06 pictures committed.
+- Step 8 in Figma (rollback page `backup before step 8`, `178:2`): deleted the rejected golden layers, the old plaque pieces (`1:472`–`1:476`) and the scratch pages; outlined the 11 labels with hidden editable copies; `evening light` (`140:33`) visible again. Backups kept (Ari).
+- Ari's export (`~/Downloads/kitchen(1).zip`) checked: same 21 scene layers as step 5, ids on, no text/golden/rainbows; views differ from step 5 only at the plaque top edge and label edge pixels. Ari approved.
+- `design/kitchen-w1/source.svg` and `source.png` replaced with the final export; REFERENCE says prep steps 1, 2, 3, 5 are now done in the drawing.
+
+<!-- AGENT_CONTEXT_START -->
+**Keywords:** Figma step 8, Wave 1 final, source.svg, golden hour parked, prep script
+**Files:** design/kitchen-w1/source.svg, design/kitchen-w1/source.png, design/kitchen-w1/FIGMA-PLAN.md, docs/design/REFERENCE.md, docs/design/PLAN.md
+**Do not redo:** Figma steps 1–8 (approved); golden hour and rainbow mocks (parked); deleting backup pages (Ari keeps them)
+**Resume with:** prep script (issue #182) from the new `source.svg`: check which REFERENCE prep steps are already done in the drawing, then write `design/kitchen-w1/prep.cjs`. PR for `docs/kitchen-w1-figma-step7` into staging-render not opened yet.
+<!-- AGENT_CONTEXT_END -->
+
+---
+
+## 2026-12-06 · Wave 1 Figma step 7: golden hour redrawn from Ari's lines; picture-saving rules
+
+| Field | Value |
+|-------|-------|
+| **Session** | `2026-12-06` (Figma step 7) |
+| **Project** | trial-and-eclair |
+| **Mode** | Claude Code (desktop), Opus, Figma connector |
+| **Outcome** | partial (picture-saving rules in; golden hour still wrong, Ari starting a new chat) |
+
+### Intent
+Step 7 of `design/kitchen-w1/FIGMA-PLAN.md` (golden hour). Then, on Ari's request, find why a rejected version came back and stop it repeating.
+
+### Summary
+- Step 6 PR #190 was already merged; branched `docs/kitchen-w1-figma-step7` from staging-render.
+- First drawing was the thin wedge Ari rejected on 2026-11-24. Cause: the step 5 note added "both edges lead back to the top of the window frame" (Claude's guess) and Ari's marked picture lived only in the chat.
+- Recovered her marked picture and the rejected mocks from the step 5 transcript; saved in `design/kitchen-w1/refs/` with `README.md` quoting her words. Notes in FIGMA-PLAN and REFERENCE corrected.
+- Redrew `golden hour` (`173:67`) and `golden shadows` (`173:73`) from her traced lines: Ari, "a large too light colored blob". Shown G1/G2 from 24 Nov: "neither are correct". All versions are in `refs/rejected/` with her words.
+- New rule in CLAUDE.md + memory `save-every-picture`; hook `.claude/hooks/save-pictures-reminder.sh` (UserPromptSubmit) reminds to save pictures; its log shows whether the app passes pictures to hooks.
+- Found in Figma, not done by Claude: `rainbows` group gone from the scene, `evening light` hidden.
+
+<!-- AGENT_CONTEXT_START -->
+**Keywords:** Figma step 7, golden hour, golden-marks, refs README, save every picture, hook
+**Files:** design/kitchen-w1/FIGMA-PLAN.md, design/kitchen-w1/refs/README.md, docs/design/REFERENCE.md, CLAUDE.md, .claude/settings.json, .claude/hooks/save-pictures-reminder.sh
+**Do not redo:** any golden version in `design/kitchen-w1/refs/rejected/` (corner band, G1/G2 wedge, thin wedge, traced band); don't treat Ari's pink lines as the light's edges; don't mock golden hour before Ari has described or drawn what she wants
+**Resume with:** step 7 golden hour from scratch: read `design/kitchen-w1/refs/README.md` and look at every rejected picture, then ask Ari to describe or draw the light before mocking. Delete `golden hour` (`173:67`) and `golden shadows` (`173:73`) in Figma before drawing. `evening light` is hidden and the `rainbows` group is gone from the scene (not done by Claude; ask Ari). After her next picture, check `.claude/hooks/save-pictures-reminder.log` to see if the hook sees pictures.
+<!-- AGENT_CONTEXT_END -->
+
+---
+
 ## 2026-12-05 · Wave 1 Figma step 6: rainbows parked
 
 | Field | Value |

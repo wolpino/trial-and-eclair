@@ -8,7 +8,7 @@ Rewritten 2026-11-21. The design is finished; what it looks like and does is in 
 
 ## The path
 ```
-plates ✅ → Plate XII v17 ✅ → product changes ✅ → phone v5 ✅ → Wave 1 drawing adopted ✅ → Figma finish ⏳ (`design/kitchen-w1/FIGMA-PLAN.md`) → prep script ⏳ (issue #182) → test piece (issue #180) → Task issues → build
+plates ✅ → Plate XII v17 ✅ → product changes ✅ → phone v5 ✅ → Wave 1 drawing adopted ✅ → Figma finish ✅ 2026-12-10 (`design/kitchen-w1/FIGMA-PLAN.md`) → prep script ⏳ (issue #182) → test piece (issue #180) → Task issues → build
 ```
 1. **Prep script** (issue #182): turn Ari's Wave 1 trace into a kitchen with one named group per object (steps in REFERENCE.md).
 2. **Test piece** (issue #180): the Wave 1 kitchen plus the recipe box in React at `/kitchen-v2`, to check scaling (960 to 1680 px) and speed. Ari reviews it before anything is committed.
@@ -54,6 +54,7 @@ Changes the app needs that came out of the plates. Each becomes one Task issue.
 ## Later list
 Parked. Not drawn, not built until moved up.
 - **Rainbows and swinging (Ari, 2026-12-05, parked from Wave 1 step 6):** the rainbows (wall, whiteboard, mixer bowl; golden set on the idea board and bookshelf) per `design/kitchen-w1/STEP6-BRIEF.md`, Ari's pictures on the Figma page `step 6 refs`; and swinging (the mobile swaying from its hook, the rainbows moving with it). Wave 1 ships without both. Cheapest way back: a separate `rainbows.svg` at 868 × 484 over the kitchen.
+- **Golden hour (Ari, 2026-12-10, parked from Wave 1 step 7, with the rainbows):** the warm late-afternoon light from 4 pm to 8 pm. Every version so far is rejected (corner band, G1/G2 wedge, thin wedge, traced band), listed with Ari's words in `design/kitchen-w1/refs/README.md`; her newer references (`2026-12-06-golden-current-status`, `2026-12-06-prism-light-study`) are saved there too. Wave 1 ships without it. When it comes back: start by asking Ari to describe or draw the light, before any mock. Cheapest way back: a separate overlay over the kitchen, like the rainbows.
 - **Brand holds (Ari, 2026-11-17):** exact swatch sets and the custom wheel; evening glow E1/E2; home-screen name and "Trial & Eclair" round the icon's edge; body font. Safe to hold only if the build names every colour, gives the whiteboard marker its own colour, and writes pointing in one place. (Pointing movement is not held: it was dropped for good on 2026-11-20.)
 - **Kitchen light, after the build (Ari, 2026-11-20, moved from Plate XII v16/v17):** rainbows from Ari's three references (`design/plate-xii/refs/v16-*.webp`: room light wash per time of day, fanned soft flecks, sparkles, sunbeam toggle, sheen on curved things, long beams with a window bloom); the other crystals (K1 teardrop, K3 octagon chain, K4 quartz point, K5 mobile, kept in `CRYSTALS` in `traced/add.cjs`); tuning the amber glow on real screens (B3 sticker and G1 green are the alternatives); a subtle wallpaper so the glow reads; the night bird and shooting star, the day moon and sun/clouds
 - Accessibility pass on every view (keyboard, screen readers, contrast, reduced motion). Must happen before the build is called done. Includes the whiteboard's "recipe card" link, which shows only on hover: touch screens and keyboards need another way (tap or focus shows it)
