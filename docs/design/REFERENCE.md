@@ -8,7 +8,7 @@ History (every version, every option Ari turned down) is in the archives listed 
 
 | Surface | Final version | Picture | Source |
 |---|---|---|---|
-| **Kitchen drawing, wide screens** | **Wave 1 trace**, adopted 2026-11-21 (replaces the v17 drawing); Figma finish approved 2026-12-10 (FIGMA-PLAN step 8); prep script done 2026-12-10 (#182) | [source.png](../../design/kitchen-w1/source.png) | `design/kitchen-w1/source.svg` (Ari's Figma export with named layers; never edit by hand) → `prep.cjs` → `kitchen.svg` (what the app uses) |
+| **Kitchen drawing, wide screens** | **Wave 1 trace**, adopted 2026-11-21 (replaces the v17 drawing); Figma finish approved 2026-12-10 (FIGMA-PLAN step 8); prep script done 2026-12-10 (#182; Ari looked at the shots: "Looks right") | [source.png](../../design/kitchen-w1/source.png) | `design/kitchen-w1/source.svg` (Ari's Figma export with named layers; never edit by hand) → `prep.cjs` → `kitchen.svg` (what the app uses) |
 | **Kitchen behaviour** | Plate XII v17, signed off 2026-11-20: what each object does is unchanged | below | `design/plate-xii/sections/005-traced.html`. Page: https://claude.ai/artifact/JpRfR1F4DZCy9ctDCezeZj |
 | **Open views** (recipe box, notebook, ideas, whiteboard, sign in, account, front page, not found) | Plate XI v2, signed off 2026-11-17, carried as drawn | Plate XI page: https://claude.ai/artifact/8eaxCBnwujNi1zg945oDBL | `design/plate-xi/sections/` |
 | **Library view** (`/library`) | Phone Plate v5: one page, cookbook spines on top, reference cards below | [lib_main.png](../../design/phone/shots/v5/lib_main.png) | `design/phone/sections/06-library.html` |

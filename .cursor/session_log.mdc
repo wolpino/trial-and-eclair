@@ -11,7 +11,7 @@ description: Chronological agent session history (newest first). Read top entrie
 | **Session** | `2026-12-10` (prep script) |
 | **Project** | trial-and-eclair |
 | **Mode** | Claude Code (desktop), Opus |
-| **Outcome** | success pending Ari's look at the shots |
+| **Outcome** | success (Ari on the shots: "Looks right, open PR") |
 
 ### Intent
 Ari: PR #193 merged, "ready for the next step" → issue #182, prep script from the final `source.svg`.
@@ -28,7 +28,7 @@ Ari: PR #193 merged, "ready for the next step" → issue #182, prep script from 
 **Keywords:** prep.cjs, check.cjs, kitchen.svg, hit-areas.json, colour variables, issue 182
 **Files:** design/kitchen-w1/prep.cjs, design/kitchen-w1/check.cjs, design/kitchen-w1/shots.cjs, design/kitchen-w1/kitchen.svg, design/kitchen-w1/hit-areas.json, docs/design/REFERENCE.md
 **Do not redo:** checking prep steps 1/2/3/5 in the drawing (done); colour defaults question (Ari: drawing's own colours)
-**Resume with:** Ari looks at `design/kitchen-w1/shots/`; then PR `docs/kitchen-w1-prep` into staging-render closes #182. Next is #180 (React kitchen from `kitchen.svg`). Night-blue glass colour for evening has no value in REFERENCE yet: ask Ari in #180.
+**Resume with:** PR `docs/kitchen-w1-prep` into staging-render (closes #182) is open; Ari merges. Next is #180 (React kitchen from `kitchen.svg`). Night-blue glass colour for evening has no value in REFERENCE yet: ask Ari in #180.
 <!-- AGENT_CONTEXT_END -->
 
 ---
