@@ -33,7 +33,7 @@ const ok = (cond, msg) => { console.log((cond ? "  ok   " : "  FAIL ") + msg); i
     res.badIds = [...k.querySelectorAll("[id]")].map(e => e.id).filter(id => /[\u0080-ÿ]/.test(id));
     // colours: each shape against the source shape with the same geometry (prep.cjs may move a shape, never reshape it)
     const key = el => el.tagName + "|" + ["d", "x", "y", "width", "height", "transform"].map(n => el.getAttribute(n)).join("|");
-    const ks = [...k.querySelectorAll(SHAPES)], pool = new Map();
+    const ks = [...k.querySelectorAll(SHAPES)].filter(el => !el.closest('[data-part="night"], clipPath')), pool = new Map();
     for (const el of s.querySelectorAll(SHAPES)) { const q = pool.get(key(el)) || []; q.push(el); pool.set(key(el), q); }
     const ss = ks.map(el => (pool.get(key(el)) || []).shift());
     res.shapeCounts = [s.querySelectorAll(SHAPES).length, ks.length, ss.filter(Boolean).length];
@@ -58,6 +58,7 @@ const ok = (cond, msg) => { console.log((cond ? "  ok   " : "  FAIL ") + msg); i
       }
     });
     res.wrong = wrong; res.changed = changed;
+    res.night = k.querySelectorAll('[data-part="night"]').length;
     res.rainbowSlot = !!k.querySelector('g[data-layer="rainbows"]');
     return res;
   }, { OBJECTS, LAYERS, COLOURS });
@@ -76,14 +77,15 @@ const ok = (cond, msg) => { console.log((cond ? "  ok   " : "  FAIL ") + msg); i
   ok(r.changed.length === 0, "no other fill or stroke changed " + r.changed.slice(0, 5).join("; "));
 
   /* 4: pixel diff, day view */
-  console.log("Pixel diff (day, evening light and bites hidden)");
+  ok(r.night > 0, `night copies of the frame pieces inside the glass outline (${r.night})`);
+  console.log("Pixel diff (day, evening light, night copies and bites hidden)");
   const shot = async (svg, hideSel) => {
     await p.setContent("<body style='margin:0'>" + svg + "</body>");
     await p.evaluate(sel => sel.forEach(q => document.querySelectorAll(q).forEach(e => (e.style.display = "none"))), hideSel);
     return (await p.screenshot({ clip: { x: 0, y: 0, width: W, height: H } })).toString("base64");
   };
   const a = await shot(src, ['[id="evening light"]', '[id="eclair 3 bite 1"]', '[id="eclair 3 bite 2"]']);
-  const c = await shot(out, ['[data-layer="evening light"]', '[data-layer="eclair 3 bite 1"]', '[data-layer="eclair 3 bite 2"]']);
+  const c = await shot(out, ['[data-part="night"]', '[data-layer="evening light"]', '[data-layer="eclair 3 bite 1"]', '[data-layer="eclair 3 bite 2"]']);
   await p.setContent("<body style='margin:0'><canvas id=c></canvas></body>");
   const d = await p.evaluate(async ([a, c]) => {
     const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = "data:image/png;base64," + s; });

@@ -12,6 +12,8 @@ const OPTIONS = {
   B: { name: "deep blue", pane: "#3E5680", light: "#4A628C" },
   C: { name: "navy", pane: "#26324F", light: "#303D5C" },
   D: { name: "slate (v17 dusk)", pane: "#4B5578", light: "#56618A" },
+  // after Ari's pick: C with the night copies of the frame pieces inside the glass outline shown
+  C2: { name: "navy, frame fixed", pane: "#26324F", light: "#303D5C", night: true },
 };
 const HIDE = '[data-layer="eclair 3 bite 1"],[data-layer="eclair 3 bite 2"]{display:none}';
 
@@ -20,7 +22,7 @@ const HIDE = '[data-layer="eclair 3 bite 1"],[data-layer="eclair 3 bite 2"]{disp
   const p = await b.newPage({ viewport: { width: 868, height: 485 }, deviceScaleFactor: 2 });
   const shots = {};
   for (const [k, o] of Object.entries(OPTIONS)) {
-    const css = `${HIDE} [data-layer="glass"] [fill="#F6F9EF"]{fill:${o.pane}} [data-layer="glass"] [fill="#EFFBFC"]{fill:${o.light}}`;
+    const css = `${HIDE} ${o.night ? "" : '[data-part="night"]{display:none}'} [data-layer="glass"] [fill="#F6F9EF"]{fill:${o.pane}} [data-layer="glass"] [fill="#EFFBFC"]{fill:${o.light}}`;
     await p.setContent(`<style>body{margin:0}${css}</style>${svg}`);
     const file = path.join(DIR, `${k}.png`);
     await p.screenshot({ path: file, clip: { x: 0, y: 0, width: 868, height: 485 } });
@@ -28,7 +30,8 @@ const HIDE = '[data-layer="eclair 3 bite 1"],[data-layer="eclair 3 bite 2"]{disp
   }
   // compare sheet: window close-ups, labelled
   const W = 390, H = 500; // whole window at 2x: x 683-868, y 53-294
-  await p.setViewportSize({ width: 4 * (W + 12) + 12, height: H + 70 });
+  const N = Object.keys(OPTIONS).length;
+  await p.setViewportSize({ width: N * (W + 12) + 12, height: H + 70 });
   await p.setContent(`<body style="margin:0;padding:12px;background:#f4efe4;font:600 15px system-ui;display:flex;gap:12px">` +
     Object.entries(OPTIONS).map(([k, o]) =>
       `<div><div style="width:${W}px;height:${H}px;overflow:hidden;position:relative;border:1px solid #bbb">

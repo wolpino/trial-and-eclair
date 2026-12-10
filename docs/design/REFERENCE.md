@@ -42,6 +42,7 @@ Changes from v17's look: one "Trial" composition book (not a "Trials" stack), no
 - [x] 5. Eclairs on their own layers, rack whole behind them: **done in the drawing** (checked: [rack-empty.png](../../design/kitchen-w1/shots/rack-empty.png)).
 - 6. (Dropped 2026-11-24: the sunbeam is removed from the drawing in Figma step 5.)
 - [x] 7. `data-obj="<name>"` on each of the 18 object layers (names exactly as listed above, with spaces: `eclair 1`). `data-layer` (and the same `id`) on what code shows or hides: `evening light`, `glass`, `eclair 3 bite 1`, `eclair 3 bite 2`, and an empty `rainbows` slot above the objects, under the evening light. Each object's cast shadow has `data-part="shadow"`. Figma's garbled em dashes in ids are fixed.
+- [x] Night frame (Ari, 2026-12-10: two strips "look like light from the wrong source… they should be the same color as the frame"): 28 window-frame pieces lie inside the glass outline, which the night shade leaves unshaded. `prep.cjs` finds them and adds a copy of each right above it, `data-part="night"`, in the shade's `#6B7BB8` Multiply, clipped to the glass shapes. **Code shows `[data-part="night"]` whenever it shows `evening light`.** Day view unchanged (0 px).
 
 **Wave 1 hit areas** (from each object group's box without its cast shadow, in the drawing's 868 × 485 units, x y w h; `hit-areas.json` is the source, re-made by `prep.cjs`):
 
@@ -58,7 +59,7 @@ These are boxes, so some overlap (the whiteboard reaches under the mixer's head;
 
 **Pictures from `kitchen.svg`** (`design/kitchen-w1/shots/`; the glow is a stand-in drop-shadow to show each object's own outline, the real one is built in #180):
 
-| Day | Evening (`evening light` shown; the glass is still day-coloured, code turns it night blue) |
+| Day | Evening (`evening light`, the frame's night copies and the navy glass shown) |
 |---|---|
 | ![day](../../design/kitchen-w1/shots/day.png) | ![evening](../../design/kitchen-w1/shots/evening.png) |
 | Eclair 3 bitten twice | Rack empty |
@@ -107,7 +108,7 @@ The hit-area numbers below are **v17 coordinates only** (`viewBox="6 -39 856 479
 | Crystal mobile | Wave 1: four crystals hanging from one hook in the window (v17: one faceted ball) | (no glow) | each crystal spins a little out of step. No swinging for now (Ari 2026-12-05): the mobile doesn't sway and the rainbows don't move. With reduced motion, nothing moves | v17: 806, 28, 32, 124 |
 | Rainbows | **Parked (Ari 2026-12-05): none in Wave 1 for now.** When they come back: a separate 868 × 484 layer over the kitchen, three sets per time of day. No sunbeam | not clickable | when back: cross-fade with the device clock: morning, midday, afternoon; **none in the evening** | none |
 | Golden hour | **Parked (Ari 2026-12-10): none in Wave 1 for now**, with the rainbows (PLAN.md Later list). When it comes back: drawn layers (`golden hour`): a warm see-through overlay with long shadows and light from the top of the window frame across the wall and cork board; no beam from the window down across the whiteboard (Ari, 2026-11-24). **Shape still open (2026-12-06):** the corner band, the G1/G2 wedge, the thin wedge and the traced band are all rejected; see `design/kitchen-w1/refs/README.md` | | when back: from 4 pm to 8 pm local time | none |
-| Night (evening) | drawn layer `evening light`: the room in blue shade except one clean pool of warm light from under the cupboard and library down to the counter (no rings), with a bright line under the cabinets the same width as the pool; code turns the window glass pale night blue (Ari, 2026-11-24) (**colour still open**, ask Ari; not from the old `evening` picture) | | from 8 pm local time | none |
+| Night (evening) | drawn layer `evening light`: the room in blue shade except one clean pool of warm light from under the cupboard and library down to the counter (no rings), with a bright line under the cabinets the same width as the pool; code turns the window glass navy: panes `#26324F`, the few lighter pieces `#303D5C` (Ari's pick C, 2026-12-10, [mocks](../../design/kitchen-w1/mocks/night-glass/README.md)), and shows the frame's night copies (`data-part="night"`) with the evening light | | from 8 pm local time | none |
 | Open pantry cupboard | wood inside, labelled jars: Flour, Sugar, Cocoa, Oats, Pecans, Salt | not clickable | none | none |
 | "Trial" journal | one composition book beside the notebook, "Trial" label (Wave 1; v17 had a "Trials" stack) | not clickable (open question below) | none | none |
 | Mixer, bottles | buttercup stand mixer; sill bottles: green decanter, amber, cobalt | not clickable | none | none |

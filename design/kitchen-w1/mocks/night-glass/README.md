@@ -15,4 +15,10 @@
 
 Full views: [A](A.png), [B](B.png), [C](C.png), [D](D.png). Re-make with `node design/kitchen-w1/mocks/night-glass/make.cjs`.
 
-Ari's pick: _waiting_
+**Ari's pick (2026-12-10): C, navy.** Ari: "c is good, but there are still two lines that look like light from the wrong source. in the top right window pane, there is a tan strip on the edge of the frame, on the glass side, of the top of the pane. there is also incorrect coloring behind the crystal on the slight right of middle part of the frame. they should be the same color as the frame"
+
+**Fixed after Ari's note (2026-12-10):** both spots were window-frame pieces inside the glass outline, which the night shade leaves unshaded. `prep.cjs` now adds night copies of them (28 pieces, `data-part="night"`), shaded like the rest of the frame. The same fix also caught small slivers by the green bottle's base and the left side of the frame.
+
+![C before and after](C-before-after.png)
+
+Full view: [C2.png](C2.png).
