@@ -4,6 +4,36 @@ description: Chronological agent session history (newest first). Read top entrie
 
 # Session Log
 
+## 2026-12-10 · Wave 1 prep script (#182): kitchen.svg made, check passes
+
+| Field | Value |
+|-------|-------|
+| **Session** | `2026-12-10` (prep script) |
+| **Project** | trial-and-eclair |
+| **Mode** | Claude Code (desktop), Opus |
+| **Outcome** | success (Ari on the shots: "Looks right, open PR") |
+
+### Intent
+Ari: PR #193 merged, "ready for the next step" → issue #182, prep script from the final `source.svg`.
+
+### Summary
+- Branched `docs/kitchen-w1-prep` from staging-render (has #193).
+- Checked `source.svg`: REFERENCE prep steps 1, 2, 3, 5 are done in the drawing.
+- Ari chose "Drawing's own colours": each colour variable falls back to her drawn colour, with shades (`--cab-light/--cab/--cab-shade/--cab-dark`, `--wall`, `--blue-light/--blue/--blue-dark`, `--trim-<hex>` per frame shade).
+- New in `design/kitchen-w1/`: `prep.cjs` (→ `kitchen.svg`, `hit-areas.json`), `check.cjs` (all pass, pixel diff 0), `shots.cjs` (→ `shots/`: day, evening, bites, rack empty, recolour test, 8 glows, diff).
+- prep also moves the box layer's counter pieces + box shadow to the counter (box glow/hit area was reaching x 0), tags cast shadows `data-part="shadow"`, fixes garbled ids, adds empty `rainbows` slot.
+- REFERENCE: prep steps ticked, colour table, Wave 1 hit areas, pictures.
+- Night glass: Ari said `refs/evening.webp` is out of date (light through the window); mocks A–D in `design/kitchen-w1/mocks/night-glass/`; Ari picked C navy (`#26324F` / `#303D5C`). Her two "light from the wrong source" strips were frame pieces inside the glass outline: prep adds shaded night copies (`data-part="night"`).
+
+<!-- AGENT_CONTEXT_START -->
+**Keywords:** prep.cjs, check.cjs, kitchen.svg, hit-areas.json, colour variables, issue 182
+**Files:** design/kitchen-w1/prep.cjs, design/kitchen-w1/check.cjs, design/kitchen-w1/shots.cjs, design/kitchen-w1/kitchen.svg, design/kitchen-w1/hit-areas.json, docs/design/REFERENCE.md
+**Do not redo:** checking prep steps 1/2/3/5 in the drawing (done); colour defaults question (Ari: drawing's own colours)
+**Resume with:** PR `docs/kitchen-w1-prep` into staging-render (closes #182) is open; Ari merges. Next is #180 (React kitchen from `kitchen.svg`). Night glass is decided (C); show `[data-part="night"]` with `evening light`.
+<!-- AGENT_CONTEXT_END -->
+
+---
+
 Prepended entries from Cursor agent sessions. **Newest at top.**
 
 For agents: read the top 1–3 entries at session start. Parse `AGENT_CONTEXT` HTML comments for structured fields.
