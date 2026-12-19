@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { AppLayout } from "./components/AppLayout";
@@ -17,10 +18,26 @@ import { ReferencesPage } from "./pages/ReferencesPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import "./index.css";
 
+// Lazy: the Wave 1 drawing is about 1 MB, so only this page loads it.
+const KitchenV2Page = lazy(() =>
+  import("./pages/KitchenV2Page").then((m) => ({ default: m.KitchenV2Page })),
+);
+
 export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Wave 1 kitchen test page (#180): full screen, outside the framed layout. */}
+        <Route element={<ProtectedRoute />}>
+          <Route
+            path="/kitchen-v2"
+            element={
+              <Suspense fallback={<p className="status-message">Loading…</p>}>
+                <KitchenV2Page />
+              </Suspense>
+            }
+          />
+        </Route>
         <Route element={<AppLayout />}>
           <Route path="/r/:slug" element={<PublicRecipePage />} />
           <Route path="/c/:slug" element={<PublicCookbookPage />} />

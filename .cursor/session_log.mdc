@@ -4,6 +4,35 @@ description: Chronological agent session history (newest first). Read top entrie
 
 # Session Log
 
+## 2026-12-19 · Wave 1 kitchen in React (#180): /kitchen-v2 test page
+
+| Field | Value |
+|-------|-------|
+| **Session** | `2026-12-10`–`2026-12-19` (issue #180) |
+| **Project** | trial-and-eclair |
+| **Mode** | Claude Code (desktop), Opus |
+| **Outcome** | success (Ari reviewed the shots: "Approved, open PR") |
+
+### Intent
+Ari: "the next step is 180, get to it".
+
+### Summary
+- Ari's choices: tests as a Playwright spec (no Vitest), today's pages for the other objects, signed-in only.
+- `/kitchen-v2` (lazy, outside the framed layout, full screen): `KitchenW1Scene` puts `kitchen.svg` inline with a link or button per object, placed from `hit-areas.json`. Both are copied to `frontend/src/assets/` because the Docker build only sees `frontend/`.
+- Glow by CSS `:has()` (amber drop-shadow, no movement); eclairs and evening by data attributes on the wrapper; crystals spin a little (scaleX), off with reduced motion.
+- Links stack in the drawing's order (counter objects over wall objects); the mixer blocks the whiteboard. Found while testing: the cork board's box covered the notebook's top edge.
+- Speed (Chromium only): kitchen shown ~0.9 s local, ~1.5 s on simulated fast 4G + 4x slower CPU; pointing sweep 60 fps (median 16 ms, worst 19 ms). Drawing chunk 957 KB / 321 KB gzip, loaded only on this page.
+- Tests: `e2e/kitchen-v2.spec.ts` (15); full e2e 133 passed, Django 223 OK.
+
+<!-- AGENT_CONTEXT_START -->
+**Keywords:** kitchen-v2, KitchenW1Scene, kitchen-w1.css, issue 180, glow, eclairs, evening
+**Files:** frontend/src/components/kitchen/KitchenW1Scene.tsx, frontend/src/pages/KitchenV2Page.tsx, frontend/src/styles/kitchen-w1.css, frontend/src/assets/kitchen-w1.svg, frontend/src/assets/kitchen-w1-hit-areas.json, frontend/e2e/kitchen-v2.spec.ts, frontend/src/App.tsx
+**Do not redo:** test-runner choice (Playwright); asset location (copy in frontend/src/assets; re-copy after prep.cjs changes)
+**Resume with:** PR `feat/kitchen-v2` into staging-render (closes #180); Ari merges. Unconfirmed readings: evening ends at 6 am; cream bands when the window shape differs from the drawing. Safari glow not checked.
+<!-- AGENT_CONTEXT_END -->
+
+---
+
 ## 2026-12-10 · Wave 1 prep script (#182): kitchen.svg made, check passes
 
 | Field | Value |

@@ -1,0 +1,133 @@
+/* Wave 1 kitchen (#180). The drawing is design/kitchen-w1/kitchen.svg; objects are
+   found by data-obj, shown/hidden layers by data-layer (docs/design/REFERENCE.md). */
+
+.kw1-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+.kw1-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The whole kitchen always fits the window, at the drawing's own shape. */
+.kw1 {
+  position: relative;
+  width: min(100vw, calc(100dvh * 868 / 485));
+  aspect-ratio: 868 / 485;
+}
+
+.kw1-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kw1-hit,
+.kw1-block {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.kw1-hit {
+  cursor: pointer;
+}
+
+/* The glow is the focus mark (REFERENCE: keyboard focus shows the same glow). */
+.kw1-hit:focus-visible {
+  outline: none;
+}
+
+/* Pointing = amber glow from behind the object, nothing else. */
+.kw1:has([data-glow="box"]:is(:hover, :focus-visible)) [data-obj="box"],
+.kw1:has([data-glow="notebook"]:is(:hover, :focus-visible)) [data-obj="notebook"],
+.kw1:has([data-glow="journals"]:is(:hover, :focus-visible)) [data-obj="journals"],
+.kw1:has([data-glow="ideas"]:is(:hover, :focus-visible)) [data-obj="ideas"],
+.kw1:has([data-glow="whiteboard"]:is(:hover, :focus-visible)) [data-obj="whiteboard"],
+.kw1:has([data-glow="library"]:is(:hover, :focus-visible)) [data-obj="library"],
+.kw1:has([data-glow="clipboard"]:is(:hover, :focus-visible)) [data-obj="clipboard"],
+.kw1:has([data-glow="rack"]:is(:hover, :focus-visible)) :is([data-obj="rack"], [data-obj^="eclair"], [data-layer^="eclair 3 bite"]) {
+  filter: drop-shadow(0 0 3px #f5a623) drop-shadow(0 0 8px #f5a623);
+}
+
+/* Day: no evening light, no night frame pieces, eclair 3 whole. */
+.kw1 [data-layer="evening light"],
+.kw1 [data-part="night"],
+.kw1 [data-layer="eclair 3 bite 1"],
+.kw1 [data-layer="eclair 3 bite 2"] {
+  display: none;
+}
+
+/* Eclairs: only one eclair 3 state shows at a time. */
+.kw1:not([data-eaten="0"]) [data-obj="eclair 1"],
+.kw1:is([data-eaten="2"], [data-eaten="3"], [data-eaten="4"], [data-eaten="5"]) [data-obj="eclair 2"],
+.kw1:is([data-eaten="3"], [data-eaten="4"], [data-eaten="5"]) [data-obj="eclair 3"] {
+  display: none;
+}
+
+.kw1[data-eaten="3"] [data-layer="eclair 3 bite 1"],
+.kw1[data-eaten="4"] [data-layer="eclair 3 bite 2"] {
+  display: inline;
+}
+
+/* Evening: the drawn evening light, the frame's night copies, navy glass (Ari's pick C). */
+.kw1[data-evening] [data-layer="evening light"],
+.kw1[data-evening] [data-part="night"] {
+  display: inline;
+}
+
+.kw1[data-evening] [data-layer="glass"] [fill="#F6F9EF"] {
+  fill: #26324f;
+}
+
+.kw1[data-evening] [data-layer="glass"] [fill="#EFFBFC"] {
+  fill: #303d5c;
+}
+
+/* The crystals each spin a little, out of step. No swinging. */
+.kw1 [data-obj="crystal"] [id^="crystal "] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kw1-spin 6s ease-in-out infinite;
+}
+
+.kw1 [data-obj="crystal"] [id="crystal 2"] {
+  animation-duration: 7.2s;
+  animation-delay: -1.7s;
+}
+
+.kw1 [data-obj="crystal"] [id="crystal 3"] {
+  animation-duration: 6.6s;
+  animation-delay: -3.1s;
+}
+
+.kw1 [data-obj="crystal"] [id="crystal 4"] {
+  animation-duration: 7.8s;
+  animation-delay: -4.4s;
+}
+
+@keyframes kw1-spin {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw1 [data-obj="crystal"] [id^="crystal "] {
+    animation: none;
+  }
+}
