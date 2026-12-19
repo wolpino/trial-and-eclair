@@ -15,7 +15,7 @@ plates ✅ → Plate XII v17 ✅ → product changes ✅ → phone v5 ✅ → Wa
 3. **Task issues**: one per line of the Build list below.
 4. **Build**: React components, one Task issue at a time. Claude writes the issues, builds them and merges into `staging-render` when CI passes; Ari looks at screenshots of the finished kitchen home and the first open view ([decision 006](../decisions/006-build-without-pr-review.md)).
 
-**Finished means** the Build list below plus the accessibility pass. Not part of it: Saved cookbooks, Phase 5, draft issues #66–#69, the Later list.
+**Finished means** the Build list below plus the accessibility pass, Saved cookbooks included. Not part of it: Phase 5, draft issues #66–#69, the Later list.
 
 **Decided 2026-12-19 (decision 006):** keep the Save button and keep unsaved typing on the device until a save goes through; build the notebook as drawn in Plate XI (layered trials stay on the Later list); the "Trial" journal opens the notebook; login lands on the kitchen on wide screens, and on a phone developers go to the kitchen and cooks to the recipe box.
 
@@ -51,7 +51,7 @@ Changes the app needs that came out of the plates. Each becomes one Task issue.
 - Kitchen home as drawn (port the Plate XII traced kitchen to React components): no fridge or Recently list; recipe log clipboard in the open wall cupboard; glow pointing only; rainbows and evening dusk follow the device clock; eclair easter egg (three eclairs on a rack, clicks take them, reload restores, nothing saved)
 - Every open view as drawn
 - Sign in and sign up as drawn; Account menu; front page; not-found page
-- Auth review: change username and password from Settings (drawn in Plate X, Ari 2026-11-14), plus password reset and session rules
+- Auth review: change username and password from Settings (drawn in Plate X, Ari 2026-11-14), plus password reset and session rules. Reset emails go to the server log for now (Ari, 2026-12-19: "mock")
 
 ---
 

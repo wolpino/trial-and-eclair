@@ -19,9 +19,11 @@ Option 2.
 - **Dependabot:** Claude merges the small updates when CI passes. The big upgrades on #132 stay parked. Ari: "yes".
 - **Saving:** keep the Save button as it is today, and keep unsaved typing on the device until a save goes through. Ari: "yes".
 - **Notebook:** build it as drawn in Plate XI; the layered trials view stays on the Later list. Ari: "yes".
-- **"Trial" journal:** clickable. Ari: "'trial' journal needs to be clickable". It opens the notebook, as Ari answered on 2026-12-04 (REFERENCE.md, "Answered 2026-12-04").
+- **"Trial" journal:** clickable; it opens the notebook. Ari: "'trial' journal needs to be clickable", then "the trial journal is the notebook. so they should open the notebook app." Same as her 2026-12-04 answer.
 - **Where login lands:** wide screens go to the kitchen. On a phone, developers go to the kitchen and cooks go to the recipe box. Ari: "yes".
-- **Finished means:** the Build list plus the accessibility pass. Saved cookbooks, Phase 5, draft issues #66–#69 and the Later list are not part of it (Saved cookbooks: still being explained to Ari, 2026-12-19).
+- **Finished means:** the Build list plus the accessibility pass, and Saved cookbooks. Phase 5, draft issues #66–#69 and the Later list are not part of it.
+- **Saved cookbooks:** the cook sees who published it (Ari: "yes"); the author is told (Ari: "yes"; how is still open); no cap on saves (Ari: "no").
+- **Email:** password reset emails are written to the server log for now, no email service. Ari: "mock". A real service (Resend or Brevo, both free to start) comes when real users arrive.
 
 ## Consequences
 - The rule "Ari merges every PR" (CLAUDE.md, memory) no longer applies to `staging-render`.
