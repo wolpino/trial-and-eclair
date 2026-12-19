@@ -219,6 +219,7 @@ Open http://localhost:5173/r/your-recipe-slug or `/c/your-cookbook-slug` after p
 | `/recipe-box` | Authenticated; visitors too on a phone | Home cook recipe box (A–Z; `:id` deep-link → focused card). On a phone, visitors see the starter cards and their first save makes a guest |
 | `/references` | Authenticated | Reference library |
 | `/sample/board`, `/sample/lab`, `/sample/lab/:id` | Authenticated | Read-only sample cork board and Lab notebook (what home cooks open from the kitchen) |
+| `/kitchen-v2` | Authenticated | Test page for the Wave 1 kitchen drawing (#180): glow, eclair clicks, evening from 8 pm |
 
 Recipes can be created **without an idea** in both lab (`POST /recipes/`) and recipe box (`POST /recipe-box/`). Idea promote is optional (Phase UI C2/C6).
 
