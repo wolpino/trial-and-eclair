@@ -45,7 +45,8 @@ cd frontend && npm run test:e2e     # Playwright
 ## Working agreements
 
 - Every piece of work is a Task issue first (`.github/ISSUE_TEMPLATE/task.md`: Goal, Owned paths, Tests to write first, Done when). Stay inside its Owned paths.
-- One task per session. Done means tests pass and the task's "done when" is met.
+- Done means tests pass and the task's "done when" is met. For the build, several tasks may run in a row in one session ([decision 006](docs/decisions/006-build-without-pr-review.md)).
+- Claude merges its own PRs into `staging-render` (squash) once backend, frontend and e2e pass, and the small Dependabot updates the same way. Ari only looks at the design checkpoints in decision 006.
 - Plan before code on anything non-trivial; ask when unsure.
 - Push your branch before a session ends; unpushed commits are invisible to the next session. Before building on a "final" design, check the base branch actually contains it.
 - Branch from `staging-render` and open PRs into it. Don't merge `staging-render` into `main` unless the owner asks.
