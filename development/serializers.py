@@ -108,6 +108,7 @@ class DevelopmentRecipeSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "title",
+            "name",
             "slug",
             "status",
             "current_version",
@@ -118,6 +119,7 @@ class DevelopmentRecipeSerializer(serializers.ModelSerializer):
         )
         read_only_fields = (
             "id",
+            "name",
             "slug",
             "current_version",
             "published_version",
@@ -307,6 +309,7 @@ class CookbookSerializer(serializers.ModelSerializer):
         fields = (
             "id",
             "title",
+            "name",
             "slug",
             "description",
             "status",
@@ -318,6 +321,7 @@ class CookbookSerializer(serializers.ModelSerializer):
         )
         read_only_fields = (
             "id",
+            "name",
             "slug",
             "status",
             "published_at",
