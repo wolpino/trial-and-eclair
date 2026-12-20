@@ -24,6 +24,9 @@ Option 2.
 - **Finished means:** the Build list plus the accessibility pass, and Saved cookbooks. Phase 5, draft issues #66–#69 and the Later list are not part of it.
 - **Saved cookbooks:** the cook sees who published it (Ari: "yes"); the author is told by a count on their own cookbook, for example "Saved by 3 cooks" (Ari: "yes", then "Count on the cookbook"); no notifications feature; no cap on saves (Ari: "no").
 - **Email:** password reset emails are written to the server log for now, no email service. Ari: "mock". A real service (Resend or Brevo, both free to start) comes when real users arrive.
+- **Claude's picks, confirmed:** Ari: "go with Claude's picks" (2026-12-19). These were marked "Claude's pick" in the Task issues and are now decided:
+  - Sample data (#209): a per-user `show_samples` flag. Sign-up sets it (on by default); "Remove sample data" turns it off. Samples are hidden for that cook, not copied or deleted.
+  - Sessions (#211): a session lasts 2 weeks; changing the password signs out the cook's other sessions; a reset link expires after 1 hour and works once (Django's default token).
 
 ## Consequences
 - The rule "Ari merges every PR" (CLAUDE.md, memory) no longer applies to `staging-render`.
