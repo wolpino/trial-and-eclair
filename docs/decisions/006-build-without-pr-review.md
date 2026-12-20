@@ -22,7 +22,7 @@ Option 2.
 - **"Trial" journal:** clickable; it opens the notebook. Ari: "'trial' journal needs to be clickable", then "the trial journal is the notebook. so they should open the notebook app." Same as her 2026-12-04 answer.
 - **Where login lands:** wide screens go to the kitchen. On a phone, developers go to the kitchen and cooks go to the recipe box. Ari: "yes".
 - **Finished means:** the Build list plus the accessibility pass, and Saved cookbooks. Phase 5, draft issues #66–#69 and the Later list are not part of it.
-- **Saved cookbooks:** the cook sees who published it (Ari: "yes"); the author is told (Ari: "yes"; how is still open); no cap on saves (Ari: "no").
+- **Saved cookbooks:** the cook sees who published it (Ari: "yes"); the author is told by a count on their own cookbook, for example "Saved by 3 cooks" (Ari: "yes", then "Count on the cookbook"); no notifications feature; no cap on saves (Ari: "no").
 - **Email:** password reset emails are written to the server log for now, no email service. Ari: "mock". A real service (Resend or Brevo, both free to start) comes when real users arrive.
 
 ## Consequences
