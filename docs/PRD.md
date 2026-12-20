@@ -348,7 +348,7 @@ Export command: `python manage.py export_recipe_seed` → `seed/data/`
 | Cookbook re-release (point an entry at a newer version) | Later. Entries stay frozen. Sort order is the only edit today |
 | `User.updated_at` | Later. `date_joined` and `last_login` exist |
 | Kitchen illustration as the signed-in home | Decided in [decision 004](decisions/004-kitchen-home.md), drawn as Plate XII; not built yet |
-| Saved cookbooks: who can save, and a limit | Any signed-in cook, link to the live cookbook. The cook sees who published it, the author is told, no cap on saves (Ari, 2026-12-19, [decision 006](decisions/006-build-without-pr-review.md)). Open: how the author is told |
+| Saved cookbooks: who can save, and a limit | Any signed-in cook, link to the live cookbook. The cook sees who published it, the author is told, no cap on saves (Ari, 2026-12-19, [decision 006](decisions/006-build-without-pr-review.md)). The author sees a save count on their own cookbook, no notifications |
 | Kitchen light by place | The light and rainbows follow the device clock. Time zone or location (decision 004 Q16) stays open |
 | Second Render service for production (`main`) | When there is a public URL. `staging` uses the current service |
 | Voice / dictation | Roadmap |

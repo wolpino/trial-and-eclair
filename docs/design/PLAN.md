@@ -8,7 +8,7 @@ Rewritten 2026-11-21. The design is finished; what it looks like and does is in 
 
 ## The path
 ```
-plates ✅ → Plate XII v17 ✅ → product changes ✅ → phone v5 ✅ → Wave 1 drawing adopted ✅ → Figma finish ✅ 2026-12-10 (`design/kitchen-w1/FIGMA-PLAN.md`) → prep script ✅ (#182) → test piece ✅ (#180, PR #197) → Task issues ⏳ → build
+plates ✅ → Plate XII v17 ✅ → product changes ✅ → phone v5 ✅ → Wave 1 drawing adopted ✅ → Figma finish ✅ 2026-12-10 (`design/kitchen-w1/FIGMA-PLAN.md`) → prep script ✅ (#182) → test piece ✅ (#180, PR #197) → Task issues ✅ 2026-12-19 → build ⏳
 ```
 1. **Prep script** (issue #182): turn Ari's Wave 1 trace into a kitchen with one named group per object (steps in REFERENCE.md).
 2. **Test piece** (issue #180): the Wave 1 kitchen plus the recipe box in React at `/kitchen-v2`, to check scaling (960 to 1680 px) and speed. Ari reviews it before anything is committed.
@@ -37,6 +37,25 @@ Raised 2026-11-16. Ari's answers (2026-11-16) are in each line. "Claude's pick" 
 - [x] **Loading, error and offline states** (drawn in Plate XI section 05): Claude decides, in the plate style, and draws them in Plate XI (Ari). Start from: loading = the view opens at once with faint ruled lines where words will be; error = a small printed card "That didn't load. Try again"; offline = a thin printed strip under the find bar "Offline. Showing what was saved."
 - [x] **"Paid plan" tag** (confirmed by Ari 2026-11-17, card as drawn in Plate XI section 05): no payments now. Clicking the tag opens a small card naming what the Developer plan adds, with one button "Switch to Developer" that upgrades a home cook at once, free. A guest sees "Sign up" first. Draw the card in Plate XI. Real payments stay on the Later list
 - [x] **New data** (whiteboard backend, recipe log #161, starter references copy and hide, sample-data flag and removal): done during the build, each as its own Task issue, backend before the view that needs it. Nothing to do now
+
+## Build order (Task issues, written 2026-12-19)
+Built in this order; ⚑ = Ari looks at screenshots (decision 006).
+1. #214 private names for recipes and cookbooks
+2. #200 kitchen home at `/kitchen`, open views, addresses, redirects, login landing ⚑
+3. #202 keep unsaved typing on the device
+4. #208 starter references
+5. #205 trials notebook (first open view) ⚑
+6. #203 idea board
+7. #204 whiteboard
+8. #206 recipe box at `/box`
+9. #161 recipe log at `/log`
+10. #207 Library
+11. #209 sample data choice and removal
+12. #210 sign in, sign up, Account, Settings, front page, not found
+13. #211 auth review (reset emails to the server log)
+14. #201 phone kitchen
+15. #212 Saved cookbooks with a save count
+16. #213 accessibility pass (last)
 
 ## 6. Build list (becomes Task issues)
 Changes the app needs that came out of the plates. Each becomes one Task issue.
