@@ -4,6 +4,34 @@ description: Chronological agent session history (newest first). Read top entrie
 
 # Session Log
 
+## 2026-12-19 · Decision 006: build without PR review; Task issues written
+
+| Field | Value |
+|-------|-------|
+| **Session** | `2026-12-19` (planning) |
+| **Project** | trial-and-eclair |
+| **Mode** | Claude Code (desktop), Opus |
+| **Outcome** | success |
+
+### Intent
+Ari: "what information and decisions do you need to be able to finish the main plan ... with as minimal approval from me as necessary. I don't want to review prs."
+
+### Summary
+- Ari answered every question; written as `docs/decisions/006-build-without-pr-review.md` (PRs #198, #199, #215). Claude merges into staging-render on green; Ari looks only at screenshots of the kitchen home (#200) and the first open view (#205).
+- Product: Save button + local drafts; notebook as Plate XI; Trial journal opens the notebook; login lands by screen and role; Saved cookbooks in scope (publisher shown, author sees a save count, no cap); reset emails to the server log.
+- 15 Task issues written (#200–#214) and #161 updated for `/log`; build order in PLAN.md.
+- Staging database expired (Render free plan); Ari is replacing it with a new free one. Data comes back from `entrypoint.sh`.
+- e2e `kitchen-places.spec.ts` "logging out" failed once on a docs-only PR and passed on rerun (flaky; that spec is replaced by #200).
+
+<!-- AGENT_CONTEXT_START -->
+**Keywords:** decision 006, build order, Task issues, merge on green, save count, mock email
+**Files:** docs/decisions/006-build-without-pr-review.md, docs/design/PLAN.md, docs/PRD.md, CLAUDE.md
+**Do not redo:** the questions answered in decision 006; writing the Task issues (done)
+**Resume with:** build order in PLAN.md, starting with #214 (private names), then #200 (kitchen home, screenshot checkpoint for Ari). Merge each PR into staging-render when backend, frontend and e2e pass.
+<!-- AGENT_CONTEXT_END -->
+
+---
+
 ## 2026-12-19 · Wave 1 kitchen in React (#180): /kitchen-v2 test page
 
 | Field | Value |
