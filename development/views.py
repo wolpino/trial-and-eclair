@@ -1,6 +1,7 @@
 import uuid
 
 from django.db.models import Prefetch
+from django.http import Http404
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
@@ -44,6 +45,13 @@ from .serializers import (
     VersionIngredientLineSerializer,
 )
 from . import services
+
+
+def _found(row):
+    if row is None:
+        raise Http404
+    return row
+
 
 
 class IdeaViewSet(viewsets.ModelViewSet):
@@ -96,6 +104,24 @@ class DevelopmentRecipeViewSet(viewsets.ModelViewSet):
         )
         output = DevelopmentRecipeSerializer(recipe, context=self.get_serializer_context())
         return Response(output.data, status=status.HTTP_201_CREATED)
+
+    @action(detail=False, methods=["get"], url_path=r"by-name/(?P<name>[-a-z0-9]+)")
+    def by_name(self, request, name=None) -> Response:
+        recipe = _found(self.get_queryset().by_name(request.user, name))
+        return Response(DevelopmentRecipeSerializer(recipe, context=self.get_serializer_context()).data)
+
+    @action(
+        detail=False,
+        methods=["get"],
+        url_path=r"by-name/(?P<name>[-a-z0-9]+)/trials/(?P<number>[0-9]+)",
+    )
+    def trial_by_number(self, request, name=None, number=None) -> Response:
+        recipe = _found(self.get_queryset().by_name(request.user, name))
+        version = get_object_or_404(
+            recipe.versions.prefetch_related("ingredient_lines__ingredient", "steps"),
+            version_number=int(number),
+        )
+        return Response(RecipeVersionSerializer(version, context=self.get_serializer_context()).data)
 
     @action(detail=True, methods=["post"], url_path="save-new-version")
     def save_new_version(self, request, pk=None) -> Response:
@@ -343,6 +369,11 @@ class CookbookViewSet(viewsets.ModelViewSet):
         output = CookbookSerializer(cookbook, context=self.get_serializer_context())
         return Response(output.data, status=status.HTTP_201_CREATED)
 
+    @action(detail=False, methods=["get"], url_path=r"by-name/(?P<name>[-a-z0-9]+)")
+    def by_name(self, request, name=None) -> Response:
+        cookbook = _found(self.get_queryset().by_name(request.user, name))
+        return Response(CookbookSerializer(cookbook, context=self.get_serializer_context()).data)
+
     @action(detail=True, methods=["post"])
     def publish(self, request, pk=None) -> Response:
         cookbook = self.get_object()
@@ -452,3 +483,8 @@ class SampleRecipeViewSet(SampleViewSet):
             .select_related("current_version", "published_version")
             .prefetch_related(Prefetch("versions", queryset=versions))
         )
+
+    @action(detail=False, methods=["get"], url_path=r"by-name/(?P<name>[-a-z0-9]+)")
+    def by_name(self, request, name=None) -> Response:
+        recipe = _found(self.get_queryset().by_name(None, name))
+        return Response(self.get_serializer(recipe).data)

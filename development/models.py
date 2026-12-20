@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils.text import slugify
 
 from catalog.base import StandardUnit, TimestampedModel
 
@@ -19,6 +20,60 @@ class IdeaStatus(models.TextChoices):
 SAMPLE_OWNER_CHECK = models.Q(is_sample=True, user__isnull=True) | models.Q(
     is_sample=False, user__isnull=False
 )
+
+
+class NamedQuerySet(models.QuerySet):
+    def by_name(self, user, name: str):
+        """Find one cook's row by its name or a name it had before (``user=None``: samples)."""
+        rows = self.filter(user=user)
+        return rows.filter(name=name).first() or rows.filter(former_names__name=name).first()
+
+
+class NamedModel(TimestampedModel):
+    """A private name made from the title, unique inside one cook's kitchen (decision 005).
+
+    Renaming gives a new name; the old one is kept in ``former_names`` so old links still work.
+    """
+
+    name = models.SlugField(max_length=255, editable=False)
+    name_fallback = "item"
+
+    objects = NamedQuerySet.as_manager()
+
+    class Meta:
+        abstract = True
+
+    def _free_name(self) -> str:
+        base = slugify(self.title)[:240].strip("-") or self.name_fallback
+        others = type(self).objects.filter(user_id=self.user_id).exclude(pk=self.pk)
+        taken = set(others.filter(name__startswith=base).values_list("name", flat=True))
+        taken |= set(
+            others.filter(former_names__name__startswith=base).values_list(
+                "former_names__name", flat=True
+            )
+        )
+        name, n = base, 1
+        while name in taken:
+            n += 1
+            name = f"{base}-{n}"
+        return name
+
+    def save(self, *args, **kwargs):
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None and "title" not in update_fields:
+            return super().save(*args, **kwargs)
+        old = None
+        if not self._state.adding:
+            old = type(self).objects.filter(pk=self.pk).values("title", "name").first()
+        if old and old["title"] == self.title and self.name:
+            return super().save(*args, **kwargs)
+        self.name = self._free_name()
+        if update_fields is not None:
+            kwargs["update_fields"] = {*update_fields, "name"}
+        super().save(*args, **kwargs)
+        if old and old["name"] and old["name"] != self.name:
+            self.former_names.get_or_create(name=old["name"])
+            self.former_names.filter(name=self.name).delete()
 
 
 class Idea(TimestampedModel):
@@ -59,7 +114,7 @@ class Idea(TimestampedModel):
         return self.title
 
 
-class DevelopmentRecipe(TimestampedModel):
+class DevelopmentRecipe(NamedModel):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -109,7 +164,15 @@ class DevelopmentRecipe(TimestampedModel):
             models.CheckConstraint(
                 condition=SAMPLE_OWNER_CHECK, name="development_recipe_sample_has_no_owner"
             ),
+            models.UniqueConstraint(fields=["user", "name"], name="recipe_name_unique_per_cook"),
+            models.UniqueConstraint(
+                fields=["name"],
+                condition=models.Q(user__isnull=True),
+                name="sample_recipe_name_unique",
+            ),
         ]
+
+    name_fallback = "recipe"
 
     def __str__(self):
         return self.title
@@ -272,7 +335,7 @@ class JournalEntry(TimestampedModel):
         ordering = ["-logged_at"]
 
 
-class Cookbook(TimestampedModel):
+class Cookbook(NamedModel):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -293,12 +356,44 @@ class Cookbook(TimestampedModel):
     )
     published_at = models.DateTimeField(null=True, blank=True)
     on_shelf = models.BooleanField(default=False)
+    name_fallback = "cookbook"
 
     class Meta:
         ordering = ["title"]
+        constraints = [
+            models.UniqueConstraint(fields=["user", "name"], name="cookbook_name_unique_per_cook"),
+        ]
 
     def __str__(self):
         return self.title
+
+
+class FormerName(TimestampedModel):
+    """A name a recipe or cookbook had before it was renamed."""
+
+    recipe = models.ForeignKey(
+        DevelopmentRecipe,
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="former_names",
+    )
+    cookbook = models.ForeignKey(
+        Cookbook,
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="former_names",
+    )
+    name = models.SlugField(max_length=255)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(recipe__isnull=True) ^ models.Q(cookbook__isnull=True),
+                name="former_name_has_one_owner",
+            ),
+        ]
 
 
 class CookbookRecipe(TimestampedModel):

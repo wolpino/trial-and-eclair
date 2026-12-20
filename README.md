@@ -151,12 +151,16 @@ Developer-only. Creating a recipe auto-creates **version 1** as `current_version
 |----------|---------|-------|
 | `recipes/` | GET, POST | List / create (`{ "title": "..." }`) |
 | `recipes/{id}/` | GET, PATCH, DELETE | Own recipes only |
+| `recipes/by-name/{name}/` | GET | Own recipe by its private `name`, or a name it had before a rename (the response carries the current `name`) |
+| `recipes/by-name/{name}/trials/{n}/` | GET | One trial (version) by its number within the recipe, same shape as `versions/{id}/` |
 | `recipes/{id}/save-new-version/` | POST | Snapshot current version + ingredient lines |
 | `recipes/{id}/versions/` | GET | Version history |
 | `recipes/{id}/versions/{id}/` | GET, PATCH | PATCH allowed on **current** version only |
 | `versions/{id}/ingredient-lines/` | GET, POST | Ingredient lines for a version |
 | `versions/{id}/ingredient-lines/{id}/` | GET, PATCH, DELETE | Writes on **current** version only |
 | `versions/{id}/test-sessions/`, `.../{id}/` | GET, POST, PATCH, DELETE | Bake log: `notes`, `outcome`, read-only `tested_at` and `photos`. Optional (null when unset): `oven_temp` (≥ 0, needs `oven_temp_unit` `F` or `C`, stored as typed), `bake_minutes` (≥ 0), `rating` (1–5) |
+
+**Private names** (`name`, read-only, decision 005): made from the title (`croissants`), unique inside one cook's kitchen (a second "Croissants" gets `croissants-2`; samples share one name space). Renaming makes a new name and keeps the old one working in `by-name/`. Separate from `slug`, which is global and only for public pages. Cookbooks have the same `name`.
 
 Ingredient lines reference `catalog.Ingredient` by UUID (`quantity`, `unit` or `custom_unit`, `prep_note`, etc.).
 
@@ -261,6 +265,7 @@ Developer-only. Each entry is a copy of the recipe, made at add time and owned b
 |----------|---------|-------|
 | `cookbooks/` | GET, POST | Create/list cookbooks |
 | `cookbooks/{id}/` | GET, PATCH, DELETE | Own cookbooks only. PATCH: `title`, `description`, `on_shelf` (bool, default false; shows the cookbook on the kitchen shelf) |
+| `cookbooks/by-name/{name}/` | GET | Own cookbook by its private `name` (or a former one), same shape as `cookbooks/{id}/` |
 | `cookbooks/{id}/publish/` | POST | Optional `slug` |
 | `cookbooks/{id}/unpublish/` | POST | Hides public page |
 | `cookbooks/{id}/entries/` | GET, POST | POST: `recipe`, optional `version_id` (default: published, else current version), `sort_order`. Entry: `id`, `recipe` (Lab recipe id or null), `snapshot` (the copy: `version_number`, `title`, `description`, `equipment_notes`, `prep_minutes`, `cook_minutes`, `story`, `hero_image`, `ingredient_lines`, `steps`), `sort_order` |
@@ -307,6 +312,7 @@ Home cooks who click the cork board or Lab notebook in the kitchen open a read-o
 |----------|---------|-------|
 | `sample-ideas/`, `sample-ideas/{id}/` | GET | Any signed-in user (guests too). Same shape as `ideas/` |
 | `sample-recipes/`, `sample-recipes/{id}/` | GET | Any signed-in user. Same shape as `recipes/` plus `versions` (every version with `ingredient_lines`, `steps` and `test_sessions`) |
+| `sample-recipes/by-name/{name}/` | GET | One sample recipe by its `name`, same shape as `sample-recipes/{id}/` |
 | any of the above | POST, PUT, PATCH, DELETE | Always `403 {"detail": "Sample content is read-only.", "code": "sample_read_only"}` |
 
 Load or refresh them with `python manage.py load_sample_kitchen` (reads `seed/data/sample_kitchen.json`). It creates no users or passwords, so it is **safe on public URLs**; `entrypoint.sh` and `scripts/e2e_server.sh` run it. It is idempotent: ideas and recipes update by title, each version's ingredient lines, steps and bake log are rebuilt from the file, and samples removed from the file are deleted.
