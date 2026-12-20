@@ -4,6 +4,34 @@ description: Chronological agent session history (newest first). Read top entrie
 
 # Session Log
 
+## 2026-12-19 · Build run: #214 private names, #200 kitchen home (checkpoint)
+
+| Field | Value |
+|-------|-------|
+| **Session** | `2026-12-19` (build run, side session of the main plan) |
+| **Project** | trial-and-eclair |
+| **Mode** | Claude Code (desktop), Opus |
+| **Outcome** | partial: stopped at the #200 screenshot checkpoint |
+
+### Intent
+Work the Task issues in PLAN.md "Build order", starting with #214; stop at the checkpoints.
+
+### Summary
+- PR #217: decision 006 records Ari's "go with Claude's picks" (#209 `show_samples`, #211 session rules); issues #209/#211 updated.
+- PR #218 (#214): per-cook `name` on recipes and cookbooks, `-2` for repeats, old names kept in `FormerName`, migrations 0009–0011 (reversible), `by-name` lookups. Merged.
+- PR #219 (#200): `/kitchen` home, `OpenView` frame (Close, Esc, click on dimmed kitchen; Back closes, direct loads put `/kitchen` under the view; links inside a view replace), name addresses, redirects, login landing by screen and role, Plate XI loading/error/offline. Old kitchen, `kitchen.css`, `/kitchen-v2` and six old kitchen specs removed; `e2e/kitchen-home.spec.ts` (29). Ari said "yes" to editing files outside Owned paths (AppLayout, FrameNav, guards, api, other specs' URLs).
+- Interim: phones keep old full-screen pages + bottom bar (#201); the trial offer sits with the sample idea board/notebook (#210); whiteboard/log/settings "Coming soon"; no find bar in the open view yet.
+- Checkpoint shots (960/1440/1680, glow, open Library, evening) in the side-session notes folder `kitchen-home-checkpoint/`.
+
+<!-- AGENT_CONTEXT_START -->
+**Keywords:** kitchen home, OpenView, KitchenPage, Redirects, private names, FormerName, by-name
+**Files:** frontend/src/pages/KitchenPage.tsx, frontend/src/components/OpenView.tsx, frontend/src/pages/KitchenViews.tsx, frontend/src/pages/Redirects.tsx, frontend/src/App.tsx, frontend/e2e/kitchen-home.spec.ts, development/models.py, development/test_names.py
+**Do not redo:** #214 (merged); Owned-paths question for #200 (Ari: yes)
+**Resume with:** Ari's answer on the #200 screenshots (cream bands above/below the kitchen; open view without find bar). Then #202, #208, #205 (checkpoint).
+<!-- AGENT_CONTEXT_END -->
+
+---
+
 ## 2026-12-19 · Decision 006: build without PR review; Task issues written
 
 | Field | Value |
