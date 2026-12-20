@@ -22,3 +22,7 @@ export function fetchSampleRecipes(): Promise<DevelopmentRecipe[]> {
 export function fetchSampleRecipe(id: string): Promise<SampleRecipe> {
   return apiFetch<SampleRecipe>(`/api/v1/sample-recipes/${id}/`);
 }
+
+export function fetchSampleRecipeByName(name: string): Promise<SampleRecipe> {
+  return apiFetch<SampleRecipe>(`/api/v1/sample-recipes/by-name/${encodeURIComponent(name)}/`);
+}

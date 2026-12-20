@@ -7,8 +7,8 @@ import { authFile } from "./auth";
 test.use({ storageState: authFile("cook") });
 
 async function openBox(page: Page) {
-  await page.goto("/recipe-box");
-  await expect(page).toHaveURL(/\/recipe-box\/?$/);
+  await page.goto("/box");
+  await expect(page).toHaveURL(/\/box\/?$/);
 }
 
 type SeedStep = { id: string; order: number; body: string };
@@ -348,7 +348,7 @@ test.describe("portrait", () => {
     const cardView = await openCardView(page);
     await cardView.getByRole("button", { name: "Card menu" }).click();
     await cardView.getByRole("menuitem", { name: "Full editor" }).click();
-    await expect(page).toHaveURL(/\/recipe-box\/.+/);
+    await expect(page).toHaveURL(/\/box\/.+/);
     await expect(page.locator(".recipe-box-card__title-input")).toHaveValue("Almond Biscotti");
   });
 });

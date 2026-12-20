@@ -18,8 +18,9 @@ import {
 } from "../api/development";
 import "../styles/cookbooks.css";
 
-export function CookbookDetailPage() {
-  const { cookbookId } = useParams<{ cookbookId: string }>();
+export function CookbookDetailPage({ cookbookId: cookbookIdProp }: { cookbookId?: string } = {}) {
+  const params = useParams<{ cookbookId: string }>();
+  const cookbookId = cookbookIdProp ?? params.cookbookId;
   const [cookbook, setCookbook] = useState<Cookbook | null>(null);
   const [recipes, setRecipes] = useState<DevelopmentRecipe[]>([]);
   const [selectedRecipe, setSelectedRecipe] = useState("");

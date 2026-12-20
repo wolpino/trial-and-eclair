@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { ApiError } from "../api/client";
 import { resolveIngredient } from "../api/catalog";
@@ -83,6 +83,9 @@ async function addFirstDetail(
 export function RecipeBoxPage() {
   const { recipeId } = useParams<{ recipeId?: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Moving between cards replaces the address: one Back returns to the kitchen (decision 005).
+  const inView = { replace: true, state: location.state };
   const { user, ensureUser } = useAuth();
   const isPhone = usePhoneLayout({ sideways: true });
   // Visitors become home-cook guests on their first save (decision 002).
@@ -168,11 +171,11 @@ export function RecipeBoxPage() {
   }
 
   function focusCard(id: string) {
-    navigate(`/recipe-box/${id}`);
+    navigate(`/box/${id}`, inView);
   }
 
   function collapseCard() {
-    navigate("/recipe-box");
+    navigate("/box", inView);
   }
 
   function openPhoneAdd() {
@@ -228,7 +231,7 @@ export function RecipeBoxPage() {
       setRecipes((current) => current.filter((recipe) => recipe.id !== id));
       setError(null);
       if (recipeId === id) {
-        navigate("/recipe-box");
+        navigate("/box", inView);
       }
     } catch (err: unknown) {
       setError(errorText(err, "Could not delete card."));
@@ -261,7 +264,7 @@ export function RecipeBoxPage() {
           await addFirstDetail(created.id, ingredient, step);
         } catch (err: unknown) {
           clearAddForm();
-          navigate(`/recipe-box/${created.id}`);
+          navigate(`/box/${created.id}`, inView);
           setError(
             errorText(err, "The card was saved, but the ingredient or step was not."),
           );
@@ -275,7 +278,7 @@ export function RecipeBoxPage() {
       }
       upsertRecipe(saved);
       clearAddForm();
-      navigate(`/recipe-box/${saved.id}`);
+      navigate(`/box/${saved.id}`, inView);
     } catch (err: unknown) {
       if (isPhone && isGuestLimit(err)) {
         setPhoneAddOpen(false);
@@ -353,7 +356,7 @@ export function RecipeBoxPage() {
   if (isPhone && recipeId) {
     return (
       <main className="recipe-box-page recipe-box-page--phone recipe-box-page--phone-card">
-        <Link className="recipe-box-back" to="/recipe-box">
+        <Link className="recipe-box-back" to="/box">
           {phoneView === "box" ? "Back to box" : "Back to list"}
         </Link>
         {error ? <p className="recipe-box-form-error">{error}</p> : null}

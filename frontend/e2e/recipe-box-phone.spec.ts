@@ -10,12 +10,12 @@ async function logInWithForm(page: Page) {
   await page.getByLabel("Username").fill("cook");
   await page.getByLabel("Password").fill("cookpass123");
   await page.getByRole("button", { name: "Log in" }).click();
-  await expect(page).toHaveURL(/\/recipe-box\/?$/);
+  await expect(page).toHaveURL(/\/box\/?$/);
 }
 
 async function openBox(page: Page) {
-  await page.goto("/recipe-box");
-  await expect(page).toHaveURL(/\/recipe-box\/?$/);
+  await page.goto("/box");
+  await expect(page).toHaveURL(/\/box\/?$/);
 }
 
 type SeedRecipe = { id: string; title: string; servings: number | null };
@@ -195,22 +195,21 @@ test("the phone box has no page header, Back/Forward or bottom bar", async ({ pa
   expect(front.y + front.height).toBeGreaterThan(844 - 24);
 });
 
-test("Back/Forward are gone; wide screens get one Back to kitchen (decision 004)", async ({
+test("Back/Forward are gone; wide screens close a view with Close (decision 005)", async ({
   page,
 }) => {
   await openBox(page);
-  await page.goto("/references");
+  await page.goto("/library");
   await expect(page.getByRole("navigation", { name: "Places" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Back", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Forward", exact: true })).toHaveCount(0);
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  await expect(page.getByRole("link", { name: "Back to kitchen" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Back", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Forward", exact: true })).toHaveCount(0);
-  await page.goto("/recipe-box");
-  await expect(page.getByRole("link", { name: "Back to kitchen" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Places" })).toBeVisible();
+  await page.goto("/box");
+  await expect(page.getByRole("button", { name: "Close" })).toBeVisible();
 });
 
 test("a tab opens a fan of title-only cards that leaves the lid uncovered", async ({ page }) => {
@@ -427,7 +426,7 @@ test("Simple list from the menu keeps open, add and edit working", async ({ page
 
   // Open
   await page.locator(".recipe-box-index__row-title", { hasText: "Almond Biscotti" }).click();
-  await expect(page).toHaveURL(/\/recipe-box\/.+/);
+  await expect(page).toHaveURL(/\/box\/.+/);
   await expect(page.locator(".recipe-box-card__title-input")).toHaveValue("Almond Biscotti");
   await page.getByRole("link", { name: "Back to list" }).click();
   const menu = await openMenu(page);
@@ -442,7 +441,7 @@ test("Simple list from the menu keeps open, add and edit working", async ({ page
   await page.getByLabel("Title").fill(title);
   await page.getByLabel("Step").fill("Shred and salt the zucchini.");
   await page.getByRole("button", { name: "Add card" }).click();
-  await expect(page).toHaveURL(/\/recipe-box\/.+/);
+  await expect(page).toHaveURL(/\/box\/.+/);
   const titleInput = page.locator(".recipe-box-card__title-input");
   await expect(titleInput).toHaveValue(title);
 
