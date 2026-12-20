@@ -51,9 +51,9 @@ async function addCardWithForm(page: Page, title: string) {
   await sheet.getByLabel("Title").fill(title);
   await sheet.getByLabel("Step").fill("Mix and bake.");
   await sheet.getByRole("button", { name: "Add card" }).click();
-  await expect(page).toHaveURL(/\/recipe-box\/[0-9a-f-]+$/);
+  await expect(page).toHaveURL(/\/box\/[0-9a-f-]+$/);
   await page.getByRole("link", { name: "Back to box" }).click();
-  await expect(page).toHaveURL(/\/recipe-box\/?$/);
+  await expect(page).toHaveURL(/\/box\/?$/);
 }
 
 /** Saves cards straight through the API, with the page's session. */
@@ -74,7 +74,7 @@ async function register(page: Page, username: string) {
   await page.getByLabel("Password", { exact: true }).fill("guestpass123");
   await page.getByLabel("Confirm password").fill("guestpass123");
   await page.getByRole("button", { name: "Register" }).click();
-  await expect(page).toHaveURL(/\/recipe-box\/?$/);
+  await expect(page).toHaveURL(/\/box\/?$/);
 }
 
 test.describe("phone", () => {
@@ -88,8 +88,8 @@ test.describe("phone", () => {
       }
     });
 
-    await page.goto("/recipe-box");
-    await expect(page).toHaveURL(/\/recipe-box\/?$/);
+    await page.goto("/box");
+    await expect(page).toHaveURL(/\/box\/?$/);
 
     // Starters sort A–Z: Banana Bread comes first and fills the lid.
     await expect(lid(page).getByRole("heading", { name: "Banana Bread" })).toBeVisible();
@@ -120,7 +120,7 @@ test.describe("phone", () => {
   });
 
   test("starter cards open in Card View with no Edit", async ({ page }) => {
-    await page.goto("/recipe-box");
+    await page.goto("/box");
     await pick(page, "T", /Tomato Soup/);
     await lid(page).getByRole("heading", { name: "Tomato Soup" }).click();
     const card = page.getByRole("dialog", { name: "Tomato Soup" });
@@ -134,7 +134,7 @@ test.describe("phone", () => {
   });
 
   test("adding a card as a visitor makes a guest and saves the card", async ({ page }) => {
-    await page.goto("/recipe-box");
+    await page.goto("/box");
     const guestCreated = page.waitForResponse(
       (response) =>
         response.url().includes("/api/v1/auth/guest/") && response.request().method() === "POST",
@@ -154,7 +154,7 @@ test.describe("phone", () => {
   });
 
   test("a guest forks, reaches the limit, frees a slot and signs up", async ({ page }) => {
-    await page.goto("/recipe-box");
+    await page.goto("/box");
 
     await test.step("fork a starter card while under the limit", async () => {
       await expect(lid(page).getByRole("heading", { name: "Banana Bread" })).toBeVisible();
@@ -211,7 +211,7 @@ test.describe("phone", () => {
       await card.getByRole("menuitem", { name: "Full editor" }).click();
       page.once("dialog", (dialog) => void dialog.accept());
       await page.getByRole("button", { name: "Delete card" }).click();
-      await expect(page).toHaveURL(/\/recipe-box\/?$/);
+      await expect(page).toHaveURL(/\/box\/?$/);
 
       await plus(page).click();
       await expect(signUpCard(page)).toHaveCount(0);
@@ -223,7 +223,7 @@ test.describe("phone", () => {
       await addCardWithForm(page, "Guest card 6");
       await plus(page).click();
       await signUpCard(page).getByRole("button", { name: "Sign up to keep your cards" }).click();
-      await expect(page).toHaveURL(/\/register$/);
+      await expect(page).toHaveURL(/\/sign-up$/);
       await expect(page.getByText("Your 5 guest cards stay in your box.")).toBeVisible();
 
       const username = `guestup${Date.now()}`;
@@ -245,7 +245,7 @@ test.describe("phone", () => {
   });
 
   test("a signed-up cook can hide a starter card and it stays hidden", async ({ page }) => {
-    await page.goto("/register");
+    await page.goto("/sign-up");
     await register(page, `hider${Date.now()}`);
 
     await pick(page, "T", /Tomato Soup/);
@@ -265,8 +265,8 @@ test.describe("phone", () => {
 test.describe("wide screen", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test("a visitor opening /recipe-box still goes to /login", async ({ page }) => {
-    await page.goto("/recipe-box");
-    await expect(page).toHaveURL(/\/login$/);
+  test("a visitor opening /box on a wide screen goes to /sign-in", async ({ page }) => {
+    await page.goto("/box");
+    await expect(page).toHaveURL(/\/sign-in$/);
   });
 });

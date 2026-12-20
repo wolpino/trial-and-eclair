@@ -68,6 +68,8 @@ export interface RecipeVersion {
 export interface DevelopmentRecipe {
   id: string;
   title: string;
+  /** Private name, unique in one kitchen: the address part, `/notebook/<name>/…` (#214). */
+  name: string;
   slug: string | null;
   status: "draft" | "published" | "unpublished";
   current_version: RecipeVersion;
@@ -170,6 +172,8 @@ export interface CookbookEntry {
 export interface Cookbook {
   id: string;
   title: string;
+  /** Private name: `/library/cookbooks/<name>` (#214). */
+  name: string;
   slug: string | null;
   description: string;
   status: string;
@@ -236,6 +240,11 @@ export function fetchDevelopmentRecipes(): Promise<DevelopmentRecipe[]> {
 
 export function fetchDevelopmentRecipe(id: string): Promise<DevelopmentRecipe> {
   return apiFetch<DevelopmentRecipe>(`/api/v1/recipes/${id}/`);
+}
+
+/** By current or former name; the result carries the current `name`. */
+export function fetchRecipeByName(name: string): Promise<DevelopmentRecipe> {
+  return apiFetch<DevelopmentRecipe>(`/api/v1/recipes/by-name/${encodeURIComponent(name)}/`);
 }
 
 export function createDevelopmentRecipe(title: string): Promise<DevelopmentRecipe> {
@@ -477,6 +486,10 @@ export function deleteJournalEntry(id: string): Promise<void> {
 
 export function fetchCookbooks(): Promise<Cookbook[]> {
   return apiFetch<Cookbook[]>("/api/v1/cookbooks/");
+}
+
+export function fetchCookbookByName(name: string): Promise<Cookbook> {
+  return apiFetch<Cookbook>(`/api/v1/cookbooks/by-name/${encodeURIComponent(name)}/`);
 }
 
 export function fetchCookbook(id: string): Promise<Cookbook> {

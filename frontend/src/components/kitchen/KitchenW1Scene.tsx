@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import kitchenSvg from "../../assets/kitchen-w1.svg?raw";
 import hitAreas from "../../assets/kitchen-w1-hit-areas.json";
 import { useAuth } from "../../auth/AuthContext";
+import { OVER_KITCHEN } from "../OpenView";
 import "../../styles/kitchen-w1.css";
 
 const WIDTH = 868;
@@ -59,6 +60,20 @@ const RACK_LABELS = [
 ];
 const LAST_STEP = RACK_LABELS.length - 1;
 
+/** A real link over a drawn object; it opens the view over the kitchen (decision 005). */
+function ObjectLink({ glow, to, label }: { glow: string; to: string; label: string }) {
+  return (
+    <Link
+      className="kw1-hit"
+      data-glow={glow}
+      style={placed(AREAS[glow])}
+      to={to}
+      state={OVER_KITCHEN}
+      aria-label={label}
+    />
+  );
+}
+
 /**
  * The Wave 1 kitchen (#180): Ari's drawing with a real link or button over
  * each object. Pointing or keyboard focus glows the object (kitchen-w1.css);
@@ -78,17 +93,10 @@ export function KitchenW1Scene() {
       <div className="kw1-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: kitchenSvg }} />
 
       {/* In the drawing's stacking order, so whatever is drawn in front wins where boxes overlap. */}
-      <Link className="kw1-hit" data-glow="library" style={placed(AREAS.library)} to="/references" aria-label="Library" />
-      {/* Whiteboard and clipboard aren't built yet: they glow but go nowhere. */}
-      <button type="button" className="kw1-hit" data-glow="clipboard" style={placed(AREAS.clipboard)} aria-label="Kitchen log (not built yet)" />
-      <Link
-        className="kw1-hit"
-        data-glow="ideas"
-        style={placed(AREAS.ideas)}
-        to={sample ? "/sample/board" : "/developer"}
-        aria-label={sampleLabel("Cork board")}
-      />
-      <button type="button" className="kw1-hit" data-glow="whiteboard" style={placed(AREAS.whiteboard)} aria-label="Whiteboard (not built yet)" />
+      <ObjectLink glow="library" to="/library" label="Library" />
+      <ObjectLink glow="clipboard" to="/log" label="Kitchen log" />
+      <ObjectLink glow="ideas" to="/ideas" label={sampleLabel("Idea board")} />
+      <ObjectLink glow="whiteboard" to="/whiteboard" label="Whiteboard" />
       <button
         type="button"
         className="kw1-hit"
@@ -97,21 +105,10 @@ export function KitchenW1Scene() {
         aria-label={RACK_LABELS[eaten]}
         onClick={() => setEaten((n) => Math.min(n + 1, LAST_STEP))}
       />
-      <Link
-        className="kw1-hit"
-        data-glow="notebook"
-        style={placed(AREAS.notebook)}
-        to={sample ? "/sample/lab" : "/developer/lab"}
-        aria-label={sampleLabel("Lab notebook")}
-      />
-      <Link
-        className="kw1-hit"
-        data-glow="journals"
-        style={placed(AREAS.journals)}
-        to={sample ? "/sample/lab" : "/developer/lab"}
-        aria-label={sampleLabel("Trial journal")}
-      />
-      <Link className="kw1-hit" data-glow="box" style={placed(AREAS.box)} to="/recipe-box" aria-label="Recipe box" />
+      <ObjectLink glow="notebook" to="/notebook" label={sampleLabel("Trials notebook")} />
+      {/* The Trial journal is the notebook (Ari, 2026-12-19). */}
+      <ObjectLink glow="journals" to="/notebook" label={sampleLabel("Trial journal")} />
+      <ObjectLink glow="box" to="/box" label="Recipe box" />
       {/* The mixer isn't clickable, but it sits on top of the whiteboard's box and wins. */}
       <div className="kw1-block" style={placed(AREAS.mixer)} aria-hidden="true" />
     </div>

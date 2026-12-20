@@ -5,10 +5,12 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { defaultRouteForUser } from "../auth/access";
 import { useAuth } from "../auth/AuthContext";
+import { usePhoneLayout } from "../lib/usePhoneLayout";
 import { AuthCard } from "../components/AuthCard";
 
 export function LoginPage() {
   const { login } = useAuth();
+  const phone = usePhoneLayout({ sideways: true });
   const navigate = useNavigate();
   const location = useLocation();
   const [username, setUsername] = useState("");
@@ -25,7 +27,7 @@ export function LoginPage() {
       const user = await login({ username, password });
       const redirectTo =
         (location.state as { from?: string } | null)?.from ??
-        defaultRouteForUser(user);
+        defaultRouteForUser(user, phone);
       navigate(redirectTo, { replace: true });
     } catch (err: unknown) {
       if (err instanceof ApiError) {
@@ -42,7 +44,7 @@ export function LoginPage() {
     <AuthCard
       title="Log in"
       switchPrompt="No account?"
-      switchTo="/register"
+      switchTo="/sign-up"
       switchLabel="Register"
     >
       <form className="auth-form paper-form" onSubmit={(event) => void handleSubmit(event)}>

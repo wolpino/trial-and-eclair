@@ -21,7 +21,7 @@ function spine(page: Page, title: string) {
 }
 
 test("defaults show as spines and can be taken off one shelf", async ({ page: cook, browser }) => {
-  await cook.goto("/references");
+  await cook.goto("/library");
 
   await expect(spine(cook, "King Arthur Baking recipes")).toBeVisible();
   await expect(spine(cook, "Sally's Baking Addiction")).toBeVisible();
@@ -35,13 +35,13 @@ test("defaults show as spines and can be taken off one shelf", async ({ page: co
   await expect(spine(cook, "King Arthur Baking recipes")).toHaveCount(0);
 
   const baker = await pageAs(browser, "baker");
-  await baker.goto("/references");
+  await baker.goto("/library");
   await expect(spine(baker, "King Arthur Baking recipes")).toBeVisible();
   await baker.context().close();
 });
 
 test("a personal reference can still be deleted", async ({ page }) => {
-  await page.goto("/references");
+  await page.goto("/library");
 
   await page.getByLabel("Title").fill("My notebook blog");
   await page.getByRole("button", { name: "Add to shelf" }).click();

@@ -102,8 +102,8 @@ test.describe("scan upload errors", () => {
   test.use({ storageState: authFile("cook") });
 
   async function openScanPicker(page: Page) {
-    await page.goto("/recipe-box");
-    await expect(page).toHaveURL(/\/recipe-box\/?$/);
+    await page.goto("/box");
+    await expect(page).toHaveURL(/\/box\/?$/);
     await page.getByRole("button", { name: "Add recipe" }).click();
     return page.getByLabel("Photo or PDF");
   }

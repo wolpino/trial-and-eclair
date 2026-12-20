@@ -6,10 +6,12 @@ import { ApiError } from "../api/client";
 import { fetchRecipeBox } from "../api/collection";
 import { defaultRouteForUser } from "../auth/access";
 import { useAuth } from "../auth/AuthContext";
+import { usePhoneLayout } from "../lib/usePhoneLayout";
 import { AuthCard } from "../components/AuthCard";
 
 export function RegisterPage() {
   const { user, register } = useAuth();
+  const phone = usePhoneLayout({ sideways: true });
   const isGuest = user?.is_guest === true;
   const [guestCards, setGuestCards] = useState<number | null>(null);
   const navigate = useNavigate();
@@ -41,7 +43,7 @@ export function RegisterPage() {
         password,
         password_confirm: passwordConfirm,
       });
-      navigate(defaultRouteForUser(user), { replace: true });
+      navigate(defaultRouteForUser(user, phone), { replace: true });
     } catch (err: unknown) {
       if (err instanceof ApiError) {
         setError(err.message || "Could not register.");
@@ -62,7 +64,7 @@ export function RegisterPage() {
           : "New accounts start as home cooks (free). You can start a 14-day developer trial from the home page anytime."
       }
       switchPrompt="Already have an account?"
-      switchTo="/login"
+      switchTo="/sign-in"
       switchLabel="Log in"
     >
       <form className="auth-form paper-form" onSubmit={(event) => void handleSubmit(event)}>

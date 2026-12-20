@@ -53,8 +53,16 @@ import "../styles/lab.css";
 type PhoneNotebookPage = "ingredients" | "steps";
 
 /** One Lab notebook. `sample` shows a shared sample recipe, read only, for home cooks. */
-export function DeveloperRecipePage({ sample = false }: { sample?: boolean }) {
-  const { recipeId } = useParams<{ recipeId: string }>();
+export function DeveloperRecipePage({
+  sample = false,
+  recipeId: recipeIdProp,
+}: {
+  sample?: boolean;
+  /** Given when the address carries the recipe's name, not its id (decision 005). */
+  recipeId?: string;
+}) {
+  const params = useParams<{ recipeId: string }>();
+  const recipeId = recipeIdProp ?? params.recipeId;
   const [recipe, setRecipe] = useState<DevelopmentRecipe | null>(null);
   const [versions, setVersions] = useState<RecipeVersion[]>([]);
   const [journal, setJournal] = useState<JournalEntry[]>([]);
@@ -138,7 +146,7 @@ export function DeveloperRecipePage({ sample = false }: { sample?: boolean }) {
   const currentVersionId = recipe?.current_version.id ?? "";
   const isCurrentVersion = activeVersionId === currentVersionId;
   const editable = isCurrentVersion && !sample;
-  const shelfPath = sample ? "/sample/lab" : "/developer/lab";
+  const shelfPath = "/notebook";
 
   const displayedVersion = useMemo(() => {
     if (isCurrentVersion && draftVersion) {

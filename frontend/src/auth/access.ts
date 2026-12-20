@@ -28,8 +28,12 @@ export function canStartDeveloperTrial(user: User): boolean {
   return user.trial_ends_at === null;
 }
 
-export function defaultRouteForUser(_user: User): string {
-  return "/recipe-box";
+/**
+ * Where signing in lands (decision 006): the kitchen on wide screens; on a
+ * phone, developers get the kitchen and cooks the recipe box.
+ */
+export function defaultRouteForUser(user: User, phone: boolean): string {
+  return phone && !hasDeveloperAccess(user) ? "/box" : "/kitchen";
 }
 
 /** Cards a guest can keep before the sign-up card (decision 002). */

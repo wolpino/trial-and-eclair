@@ -2,7 +2,6 @@ import { useCallback, useRef, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../auth/AuthContext";
-import { useKitchenHome } from "./kitchen/useKitchenHome";
 import {
   FONT_PRESETS,
   THEME_PRESETS,
@@ -127,11 +126,10 @@ function PlaceLink({
 
 /** The places a person can reach; developer places only for developers. */
 export const PLACES: { to: string; label: string; end?: boolean; developer?: boolean }[] = [
-  { to: "/recipe-box", label: "Box" },
-  { to: "/developer/lab", label: "Lab", developer: true },
-  { to: "/developer", label: "Board", end: true, developer: true },
-  { to: "/developer/cookbooks", label: "Cookbooks", developer: true },
-  { to: "/references", label: "Shelf" },
+  { to: "/box", label: "Box" },
+  { to: "/notebook", label: "Lab", developer: true },
+  { to: "/ideas", label: "Board", developer: true },
+  { to: "/library", label: "Library" },
 ];
 
 export function placesFor(developer: boolean) {
@@ -139,7 +137,7 @@ export function placesFor(developer: boolean) {
 }
 
 /** Box and Lab sit in the strip; the rest go under More on a phone. */
-const STRIP_PLACES = ["/recipe-box", "/developer/lab"];
+const STRIP_PLACES = ["/box", "/notebook"];
 
 function overflowPlaces(developer: boolean) {
   return placesFor(developer)
@@ -148,11 +146,7 @@ function overflowPlaces(developer: boolean) {
 }
 
 function moreRouteActive(pathname: string): boolean {
-  return (
-    pathname === "/developer" ||
-    pathname.startsWith("/developer/cookbooks") ||
-    pathname.startsWith("/references")
-  );
+  return pathname.startsWith("/ideas") || pathname.startsWith("/library");
 }
 
 export function AccountMenu() {
@@ -195,19 +189,8 @@ export function FrameNav() {
   const { hasDeveloperAccess } = useAuth();
   const location = useLocation();
   const moreActive = moreRouteActive(location.pathname);
-  const kitchenHome = useKitchenHome();
 
-  // The kitchen scene replaces the top nav; only the account menu stays, top-right.
-  // Wide focused views don't render FrameNav (AppLayout gives them PlacesMenu and
-  // AccountMenu), so the strip below is the phone's bottom bar.
-  if (kitchenHome) {
-    return (
-      <div className="frame-account-corner">
-        <AccountMenu />
-      </div>
-    );
-  }
-
+  // The phone's bottom bar (KitchenPage); wide screens close views with Close instead.
   return (
     <nav className="frame-nav" aria-label="Places">
       {placesFor(hasDeveloperAccess)

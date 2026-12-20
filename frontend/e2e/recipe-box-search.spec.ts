@@ -68,8 +68,8 @@ test.describe("matchesSearch", () => {
 test.use({ storageState: authFile("cook") });
 
 async function openBox(page: Page) {
-  await page.goto("/recipe-box");
-  await expect(page).toHaveURL(/\/recipe-box\/?$/);
+  await page.goto("/box");
+  await expect(page).toHaveURL(/\/box\/?$/);
 }
 
 function tabs(page: Page) {
@@ -128,7 +128,7 @@ test.describe("phone", () => {
 
   test("starter cards show in results the same way they show in the box", async ({ page }) => {
     // A visitor's box is just the starter cards.
-    await page.goto("/recipe-box");
+    await page.goto("/box");
     const field = await openSearch(page);
     await field.fill("butter");
     const soup = results(page).filter({ hasText: "Tomato Soup" });

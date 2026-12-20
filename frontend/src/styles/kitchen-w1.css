@@ -131,3 +131,149 @@
     animation: none;
   }
 }
+
+/* ===== Kitchen home (#200) ===== */
+
+/* The account menu sits top-right on the kitchen; Close takes its place in an open view. */
+.kw1-account {
+  position: fixed;
+  top: 0.75rem;
+  right: 1rem;
+  z-index: 10;
+}
+
+.kw1-account .frame-nav__summary,
+.open-view__close {
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border: 2px solid var(--color-text);
+  border-radius: 999px;
+  background: var(--surface-card);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ===== Open view: the frame every view shares (Plate XI, base/frame.js) ===== */
+
+.open-view {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+/* The kitchen behind, dimmed. A click on it closes the view. */
+.open-view__dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(31 29 26 / 58%);
+}
+
+.open-view__close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1rem;
+  min-width: 7.5rem;
+}
+
+/* The page fills most of the screen, leaving a margin of kitchen around it. */
+.open-view__page {
+  position: absolute;
+  top: 4.75rem;
+  bottom: 2.5rem;
+  left: 50%;
+  width: min(75vw, 1120px);
+  transform: translateX(-50%);
+  overflow: auto;
+  background: var(--color-bg);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 1100px) {
+  .open-view__page {
+    width: calc(100vw - 2.5rem);
+  }
+}
+
+/* Loading: faint ruled lines where the words will be. Nothing spins. */
+.open-view__ruled {
+  display: grid;
+  gap: 1.55rem;
+  padding: 4.5rem 2.5rem 2rem;
+}
+
+.open-view__ruled span {
+  display: block;
+  height: 1px;
+  background: #c3d2ec;
+}
+
+.open-view__ruled-wrap {
+  position: relative;
+}
+
+/* Error: a small printed card taped on the page. */
+.open-view__error {
+  position: absolute;
+  top: 6rem;
+  left: 50%;
+  width: min(20rem, 80%);
+  padding: 1.6rem 1.2rem 1.3rem;
+  transform: translateX(-50%);
+  text-align: center;
+  background: var(--surface-card);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.open-view__error::before,
+.open-view__error::after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  width: 4.5rem;
+  height: 1.3rem;
+  background: var(--tape-cream);
+  opacity: 0.85;
+}
+
+.open-view__error::before {
+  left: 1.5rem;
+  transform: rotate(-5deg);
+}
+
+.open-view__error::after {
+  right: 1.5rem;
+  transform: rotate(5deg);
+}
+
+.open-view__error-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.open-view__error-note {
+  margin: 0.2rem 0 1rem;
+  color: var(--color-text-muted);
+}
+
+/* Offline: a thin printed strip at the top, until the connection is back. */
+.open-view__offline {
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  z-index: 1;
+  margin: 0;
+  padding: 0.35rem 1.5rem;
+  transform: translateX(-50%);
+  background: var(--tape-cream);
+  border: 2px solid var(--color-text);
+  border-radius: 3px;
+  font-weight: 600;
+  white-space: nowrap;
+}

@@ -214,16 +214,22 @@ Open http://localhost:5173/r/your-recipe-slug or `/c/your-cookbook-slug` after p
 | **Cork board** | Pinned notes grid (last); optional promote-to-lab |
 | **Theming** | User-selectable color theme + font via CSS tokens |
 
+Addresses from [decision 005](docs/decisions/005-web-addresses.md). Signed in, every view opens over the dimmed kitchen at `/kitchen`; Back, Close, Esc or a click on the kitchen returns there, and moving inside a view replaces the address. Loading a view's address draws the kitchen with it open. Phones keep full-screen pages and the bottom bar until the phone kitchen (#201).
+
 | Route | Access | Purpose |
 |-------|--------|---------|
-| `/login`, `/register` | Visitor or guest | Session auth; a guest who registers keeps their cards |
-| `/developer` | Developer | Cork board (ideas) |
-| `/developer/lab`, `/developer/lab/:id` | Developer | Lab — recipe shelf + notebook editor |
-| `/developer/cookbooks`, `/developer/cookbooks/:id` | Developer | Cookbook manager |
-| `/recipe-box` | Authenticated; visitors too on a phone | Home cook recipe box (A–Z; `:id` deep-link → focused card). On a phone, visitors see the starter cards and their first save makes a guest |
-| `/references` | Authenticated | Reference library |
-| `/sample/board`, `/sample/lab`, `/sample/lab/:id` | Authenticated | Read-only sample cork board and Lab notebook (what home cooks open from the kitchen) |
-| `/kitchen-v2` | Authenticated | Test page for the Wave 1 kitchen drawing (#180): glow, eclair clicks, evening from 8 pm |
+| `/` | Anyone | Signed out: sign in (front page comes with #210). Signed in: goes to where login lands |
+| `/sign-in`, `/sign-up` | Visitor or guest | Session auth; a guest who signs up keeps their cards. Login lands on `/kitchen` on wide screens; on a phone developers go to `/kitchen`, cooks to `/box` |
+| `/kitchen` | Authenticated | The kitchen home (Wave 1 drawing): glow, eclair clicks, evening from 8 pm |
+| `/ideas` | Authenticated | Cork board; home cooks and guests get the read-only sample |
+| `/notebook`, `/notebook/:name/trial-:n` | Authenticated | Lab shelf and one recipe's notebook by its private name; home cooks get the sample. An old name or missing trial number is put right in place |
+| `/box`, `/box/:id` | Authenticated; visitors too on a phone | Recipe box (A–Z; `:id` → focused card). On a phone, visitors see the starter cards and their first save makes a guest |
+| `/library`, `/library/cookbooks/:name` | Authenticated (cookbooks: developers) | References, plus cookbooks for developers; one cookbook by its private name |
+| `/whiteboard`, `/log`, `/settings` | Authenticated | Not built yet ("Coming soon") |
+| `/r/:slug`, `/c/:slug` | Anyone | Public recipe and cookbook |
+| anything else | Anyone | Not found |
+
+Old addresses redirect: `/developer` → `/kitchen`, `/developer/lab[/:id]` → `/notebook[/…]`, `/developer/cookbooks[/:id]`, `/cookbooks[/:id]` and `/references` → `/library[/cookbooks/…]`, `/recipe-box[/:id]` → `/box[/:id]`, `/sample/board` → `/ideas`, `/sample/lab[/:id]` → `/notebook[/…]`, `/login` → `/sign-in`, `/register` → `/sign-up`.
 
 Recipes can be created **without an idea** in both lab (`POST /recipes/`) and recipe box (`POST /recipe-box/`). Idea promote is optional (Phase UI C2/C6).
 
